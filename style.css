@@ -99,3 +99,22 @@ footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size:
 @media (max-width: 640px) {
   .gallery-grid { grid-template-columns: 1fr; }
 }
+
+.reveal-section { position: relative; height: 240vh; background: var(--bg-darker); }
+.reveal-sticky {
+  position: sticky; top: 0; height: 100vh; width: 100%;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; background:
+    radial-gradient(ellipse at center, #0c1410 0%, #000000 75%);
+}
+.reveal-img {
+  position: absolute; width: min(72vw, 900px); will-change: transform, opacity, filter;
+  pointer-events: none;
+}
+#model-white { filter: drop-shadow(0 0 30px rgba(255,255,255,0.15)); }
+#model-black { filter: drop-shadow(0 0 28px rgba(57,211,83,0.55)); }
+.reveal-caption {
+  position: absolute; bottom: 10%; left: 0; right: 0; text-align: center;
+  font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted);
+}
+.reveal-caption span { transition: opacity 0.2s ease; }
