@@ -785,25 +785,25 @@
   (function buildCallouts() {
     const box = $(".callouts");
     const B = {
-      W: [0.4551, 0.1233, 0.5449, 0.2712],
-      D: [0.6005, 0.358, 0.6931, 0.5053],
-      SPACE: [0.219, 0.716, 0.781, 0.8759],
+      W: [0.432, 0.0684, 0.568, 0.2283],
+      D: [0.6523, 0.3222, 0.7926, 0.4814],
+      SPACE: [0.0742, 0.7092, 0.9258, 0.8821],
     };
     const pct = (v) => (v * 100).toFixed(2) + "%";
     const sp = B.SPACE;
     const dimS = document.createElement("div");
     dimS.className = "co co-dim";
-    Object.assign(dimS.style, { left: pct(sp[0] + 0.012), width: pct(sp[2] - sp[0] - 0.024), top: pct(sp[3] + 0.035) });
+    Object.assign(dimS.style, { left: pct(sp[0] + 0.018), width: pct(sp[2] - sp[0] - 0.036), top: pct(sp[3] + 0.034) });
     dimS.innerHTML = "<span>118.1 mm · 6.25u</span>";
     const w = B.W;
     const dimW = document.createElement("div");
     dimW.className = "co co-v";
-    Object.assign(dimW.style, { left: pct(w[2] + 0.03), top: pct(w[1] + 0.012), height: pct(w[3] - w[1] - 0.03) });
+    Object.assign(dimW.style, { left: pct(w[2] + 0.045), top: pct(w[1] + 0.013), height: pct(w[3] - w[1] - 0.032) });
     dimW.innerHTML = "<span>18.2 mm</span>";
     const d = B.D;
     const dimD = document.createElement("div");
     dimD.className = "co co-dim";
-    Object.assign(dimD.style, { left: pct(d[0] + 0.006), width: pct(d[2] - d[0] - 0.012), top: pct(d[3] + 0.035) });
+    Object.assign(dimD.style, { left: pct(d[0] + 0.009), width: pct(d[2] - d[0] - 0.018), top: pct(d[3] + 0.038) });
     dimD.innerHTML = "<span>18.0 mm</span>";
     box.append(dimS, dimW, dimD);
   })();
