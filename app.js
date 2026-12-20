@@ -136,8 +136,8 @@
     window.addEventListener("pointerdown", arm);
     window.addEventListener("keydown", arm);
   }
-  $$(".tl, .disc, .cap").forEach((el) => {
-    const big = el.classList.contains("disc");
+  $$(".tl, .btn, .cap").forEach((el) => {
+    const big = el.classList.contains("btn");
     el.addEventListener("pointerdown", () => {
       if (!el.disabled) sound.play(big ? "sd" : "kd", 0.8);
     });
