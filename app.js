@@ -221,11 +221,18 @@
   const hero = $(".hero");
   const hud = $(".hud");
   let heroVisible = true;
+  let hudIntro = false;
   new IntersectionObserver(
     (es) =>
       es.forEach((e) => {
         heroVisible = e.isIntersecting;
-        hud.classList.toggle("in-hero", e.intersectionRatio > 0.4);
+        const inHero = e.intersectionRatio > 0.4;
+        hud.classList.toggle("in-hero", inHero);
+        if (!inHero && !hudIntro) {
+          hudIntro = true;
+          hud.classList.add("is-intro");
+          setTimeout(() => hud.classList.remove("is-intro"), 4200);
+        }
       }),
     { threshold: [0, 0.05, 0.4, 0.6] }
   ).observe(hero);
@@ -476,13 +483,22 @@
   });
 
   const mm = hasGsap ? gsap.matchMedia() : null;
+  if (!mm || reduce) $(".surface").classList.add("no-pin");
   if (mm && !reduce) {
     mm.add("(min-width: 801px)", () => {
       const track = $(".surface-track");
+      const spFill = $(".sp-fill");
+      const spCount = $(".sp-count b");
+      const shotCount = $$(".shot").length;
       const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
       const slide = gsap.to(track, {
         x: () => -distance(),
         ease: "none",
+        onUpdate() {
+          const p = this.progress();
+          spFill.style.transform = `scaleX(${p.toFixed(4)})`;
+          spCount.textContent = String(clamp(Math.round(p * (shotCount - 1)), 0, shotCount - 1) + 1).padStart(2, "0");
+        },
         scrollTrigger: {
           trigger: ".surface",
           start: "top top",
@@ -495,9 +511,9 @@
       });
       $$(".shot").forEach((shot) => {
         const img = $("img", shot);
-        gsap.fromTo(img, { xPercent: -5, scale: 1.16 }, {
-          xPercent: 5,
-          scale: 1.05,
+        gsap.fromTo(img, { xPercent: -3, scale: 1.12 }, {
+          xPercent: 3,
+          scale: 1.12,
           ease: "none",
           scrollTrigger: { trigger: shot, containerAnimation: slide, start: "left right", end: "right left", scrub: true },
         });
@@ -525,8 +541,8 @@
         },
       });
       boardTl.fromTo(boardImg, { scale: 2.05, yPercent: 0 }, { scale: 1, yPercent: -13, ease: "power2.inOut", duration: 1 }, 0)
-        .from(".board-copy .label, .board-title", { y: 40, opacity: 0, stagger: 0.06, duration: 0.3, ease: "power2.out" }, 0.5)
-        .from(".board-copy .ticks li", { y: 30, opacity: 0, stagger: 0.08, duration: 0.3, ease: "power2.out" }, 0.66);
+        .from(".board-copy .label, .board-title", { y: 40, opacity: 0, stagger: 0.04, duration: 0.16, ease: "power2.out" }, 0.55)
+        .from(".board-copy .ticks li", { y: 30, opacity: 0, stagger: 0.05, duration: 0.16, ease: "power2.out" }, 0.68);
     });
     mm.add("(max-width: 800px)", () => {
       $$(".shot").forEach((shot) => {
@@ -621,7 +637,7 @@
       return;
     }
     spinStatus.textContent = "Loading 3D model";
-    import("./viewer.js?v=5")
+    import("./viewer.js?v=7")
       .then((m) => m.mountViewer(spin, { color: root.dataset.color, reduce }))
       .then((v) => {
         viewer = v;

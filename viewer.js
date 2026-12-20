@@ -4,8 +4,8 @@ import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const MODELS = {
-  w: { url: "media/3d/w.glb", dist: 0.068, label: "W key" },
-  space: { url: "media/3d/space.glb", dist: 0.255, label: "Spacebar" },
+  w: { url: "media/3d/w.glb", dist: 0.054, label: "W key" },
+  space: { url: "media/3d/space.glb", dist: 0.215, label: "Spacebar" },
 };
 
 function layerLines(mat, strength) {

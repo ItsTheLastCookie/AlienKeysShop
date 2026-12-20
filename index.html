@@ -20,13 +20,13 @@
 <link rel="apple-touch-icon" href="media/icon-180.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/hero/white_space.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"AlienKeys WASD and spacebar keycap set","description":"Five sculpted 3D-printed keycaps: W, A, S, D and a 6.25u spacebar, in white or black.","brand":{"@type":"Brand","name":"AlienKeys"},"image":["https://itsthelastcookie.github.io/AlienKeysShop/media/og.jpg"],"offers":{"@type":"Offer","price":"5.99","priceCurrency":"AZN"}}</script>
 <script defer src="vendor/gsap.min.js"></script>
 <script defer src="vendor/ScrollTrigger.min.js"></script>
 <script defer src="vendor/lenis.min.js"></script>
-<script defer src="app.js?v=6"></script>
+<script defer src="app.js?v=7"></script>
 </head>
 <body>
 <a class="skip" href="#set">Skip to the set</a>
@@ -104,23 +104,24 @@
       <h2 class="title-2" id="surface-title" data-split>Up close it gets weird.</h2>
       <p class="body">The sculpt runs over the top and down the front of every key. It prints at 0.2&nbsp;mm layers, so a real set shows fine print lines where the light hits it.</p>
     </div>
-      <figure class="shot shot--1">
-        <div class="shot-frame"><img src="media/surface/w-white.webp" srcset="media/surface/w-white-s.webp 900w, media/surface/w-white.webp 1800w" sizes="(max-width: 800px) 92vw, 44vw" width="1800" height="1012" alt="Macro of the white W keycap's sculpted top" loading="lazy"></div>
-        <figcaption><span class="mono">W</span> Top relief, white</figcaption>
+      <figure class="shot">
+        <div class="shot-frame"><img src="media/surface/w-white.webp" srcset="media/surface/w-white-s.webp 900w, media/surface/w-white.webp 1800w, media/surface/w-white-l.webp 2400w" sizes="(max-width: 800px) 92vw, min(114vh, 78vw)" width="1800" height="1012" alt="Macro of the white W keycap's sculpted top" loading="lazy"></div>
+        <figcaption><span class="shot-n mono">01</span><span class="shot-k">W key</span><span class="shot-d">Top relief, white</span></figcaption>
       </figure>
-      <figure class="shot shot--2">
-        <div class="shot-frame"><img src="media/surface/space-black.webp" srcset="media/surface/space-black-s.webp 900w, media/surface/space-black.webp 1800w" sizes="(max-width: 800px) 92vw, 38vw" width="1800" height="1012" alt="Low macro across the black spacebar's sculpted center" loading="lazy"></div>
-        <figcaption><span class="mono">Space</span> Center knot, black</figcaption>
+      <figure class="shot">
+        <div class="shot-frame"><img src="media/surface/space-black.webp" srcset="media/surface/space-black-s.webp 900w, media/surface/space-black.webp 1800w, media/surface/space-black-l.webp 2400w" sizes="(max-width: 800px) 92vw, min(114vh, 78vw)" width="1800" height="1012" alt="Low macro across the black spacebar's sculpted center" loading="lazy"></div>
+        <figcaption><span class="shot-n mono">02</span><span class="shot-k">Spacebar</span><span class="shot-d">Center knot, black</span></figcaption>
       </figure>
-      <figure class="shot shot--3">
-        <div class="shot-frame"><img src="media/surface/space-white.webp" srcset="media/surface/space-white-s.webp 900w, media/surface/space-white.webp 1800w" sizes="(max-width: 800px) 92vw, 50vw" width="1800" height="1012" alt="Low macro along the white spacebar with WASD keys blurred behind" loading="lazy"></div>
-        <figcaption><span class="mono">Space</span> Along the bar, white</figcaption>
+      <figure class="shot">
+        <div class="shot-frame"><img src="media/surface/space-white.webp" srcset="media/surface/space-white-s.webp 900w, media/surface/space-white.webp 1800w, media/surface/space-white-l.webp 2400w" sizes="(max-width: 800px) 92vw, min(114vh, 78vw)" width="1800" height="1012" alt="Low macro along the white spacebar with WASD keys blurred behind" loading="lazy"></div>
+        <figcaption><span class="shot-n mono">03</span><span class="shot-k">Spacebar</span><span class="shot-d">Along the bar, white</span></figcaption>
       </figure>
-      <figure class="shot shot--4">
-        <div class="shot-frame"><img src="media/surface/w-black.webp" srcset="media/surface/w-black-s.webp 900w, media/surface/w-black.webp 1800w" sizes="(max-width: 800px) 92vw, 36vw" width="1800" height="1012" alt="Macro of the black W keycap catching highlights" loading="lazy"></div>
-        <figcaption><span class="mono">W</span> Same key, black</figcaption>
+      <figure class="shot">
+        <div class="shot-frame"><img src="media/surface/w-black.webp" srcset="media/surface/w-black-s.webp 900w, media/surface/w-black.webp 1800w, media/surface/w-black-l.webp 2400w" sizes="(max-width: 800px) 92vw, min(114vh, 78vw)" width="1800" height="1012" alt="Macro of the black W keycap catching highlights" loading="lazy"></div>
+        <figcaption><span class="shot-n mono">04</span><span class="shot-k">W key</span><span class="shot-d">Same key, black</span></figcaption>
       </figure>
     </div>
+    <div class="surface-progress" aria-hidden="true"><span class="sp-track"><span class="sp-fill"></span></span><span class="sp-count mono"><b>01</b> / 04</span></div>
   </div>
 </section>
 
