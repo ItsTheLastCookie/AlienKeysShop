@@ -20,13 +20,13 @@
 <link rel="apple-touch-icon" href="media/icon-180.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/hero/white_space.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"AlienKeys WASD and spacebar keycap set","description":"Five sculpted 3D-printed keycaps: W, A, S, D and a 6.25u spacebar, in white or black.","brand":{"@type":"Brand","name":"AlienKeys"},"image":["https://itsthelastcookie.github.io/AlienKeysShop/media/og.jpg"],"offers":{"@type":"Offer","price":"5.99","priceCurrency":"AZN"}}</script>
 <script defer src="vendor/gsap.min.js"></script>
 <script defer src="vendor/ScrollTrigger.min.js"></script>
 <script defer src="vendor/lenis.min.js"></script>
-<script defer src="app.js?v=8"></script>
+<script defer src="app.js?v=9"></script>
 </head>
 <body>
 <a class="skip" href="#set">Skip to the set</a>
@@ -37,8 +37,8 @@
     <li><a class="tl" href="#dip"><span class="tl-t"><span data-t="Dip">Dip</span></span></a></li>
     <li><a class="tl" href="#spin"><span class="tl-t"><span data-t="3D">3D</span></span></a></li>
     <li><a class="tl" href="#print"><span class="tl-t"><span data-t="Print">Print</span></span></a></li>
-    <li><a class="tl" href="#install"><span class="tl-t"><span data-t="Install">Install</span></span></a></li>
     <li><a class="tl" href="#board"><span class="tl-t"><span data-t="Board">Board</span></span></a></li>
+    <li><a class="tl" href="#install"><span class="tl-t"><span data-t="Install">Install</span></span></a></li>
     <li><a class="tl" href="#order"><span class="tl-t"><span data-t="Order">Order</span></span></a></li>
   </ul>
   <div class="nav-tools">
@@ -170,7 +170,7 @@
     <p class="label print-label"><span>04</span> The print</p>
     <h2 class="sr-only" id="print-title">How a set gets printed</h2>
     <div class="print-lines">
-      <div class="print-line" data-from="0.05" data-to="0.22">
+      <div class="print-line" data-from="-0.05" data-to="0.22">
         <p class="pl-title">Layer one.</p>
         <p class="pl-body">Every key starts as a thin outline on the plate.</p>
       </div>
@@ -199,40 +199,13 @@
   </div>
 </section>
 
-<section class="install" id="install" aria-labelledby="install-title">
-  <div class="install-pin">
-    <canvas class="install-canvas" aria-hidden="true"></canvas>
-    <img class="install-still" src="media/install/d/120.webp" width="1920" height="1080" alt="A white AlienKeys W keycap fitted among dark stock keycaps" loading="lazy">
-    <p class="label install-label"><span>05</span> Install</p>
-    <h2 class="sr-only" id="install-title">Putting AlienKeys on your keyboard</h2>
-    <ol class="install-steps">
-      <li class="install-step" data-from="0.03" data-to="0.40">
-        <span class="is-n">01</span>
-        <p class="is-title">Pull the old cap.</p>
-        <p class="is-body">Straight up. A keycap puller makes it easier.</p>
-      </li>
-      <li class="install-step" data-from="0.43" data-to="0.64">
-        <span class="is-n">02</span>
-        <p class="is-title">Line up the cross.</p>
-        <p class="is-body">AlienKeys use the MX-style cross stem most mechanical switches have.</p>
-      </li>
-      <li class="install-step install-step--last" data-from="0.68" data-to="1.01">
-        <span class="is-n">03</span>
-        <p class="is-title">Press it on.</p>
-        <p class="is-body">Push until it sits flat. Do the same for A, S, D and the spacebar.</p>
-      </li>
-    </ol>
-    <div class="install-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-  </div>
-</section>
-
 <section class="board" id="board" aria-labelledby="board-title">
   <div class="board-pin">
     <div class="board-media">
       <img class="board-img" src="media/board/white-wide.webp" srcset="media/board/white-wide-s.webp 1200w, media/board/white-wide.webp 2400w" sizes="100vw" width="2400" height="1350" alt="A black 65% keyboard with white AlienKeys on W, A, S, D and the spacebar" loading="lazy">
     </div>
     <div class="board-copy">
-      <p class="label"><span>06</span> On the board</p>
+      <p class="label"><span>05</span> On the board</p>
       <h2 class="title-2 board-title" id="board-title">Five keys. New board.</h2>
       <ul class="ticks">
         <li>MX-style cross stem</li>
@@ -275,7 +248,7 @@
   <svg class="waterline" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 L1440 80 L1440 160 L0 160 Z"/></svg>
   <div class="black-inner">
     <div class="black-copy">
-      <p class="label"><span>07</span> Black</p>
+      <p class="label"><span>06</span> Black</p>
       <h2 class="title-2" id="black-title" data-split>Or go full black.</h2>
       <p class="body">Black picks up a highlight on every ridge of the sculpt. On a white board it is the first thing anyone looks at.</p>
     </div>
@@ -287,7 +260,7 @@
 
 <section class="set" id="set" aria-labelledby="set-title">
   <div class="set-head">
-    <p class="label"><span>08</span> The set</p>
+    <p class="label"><span>07</span> The set</p>
     <h2 class="title-2" id="set-title" data-split>Five keys per set.</h2>
     <div class="switch" role="group" aria-label="Choose a color">
       <button class="tl sw" type="button" data-color="white" aria-pressed="true"><span class="sw-dot" aria-hidden="true"></span><span class="tl-t"><span data-t="White">White</span></span></button>
@@ -312,6 +285,33 @@
   </div>
 </section>
 
+<section class="install" id="install" aria-labelledby="install-title">
+  <div class="install-pin">
+    <canvas class="install-canvas" aria-hidden="true"></canvas>
+    <img class="install-still" src="media/install/d/120.webp" width="1920" height="1080" alt="A white AlienKeys W keycap fitted among dark stock keycaps" loading="lazy">
+    <p class="label install-label"><span>08</span> Install</p>
+    <h2 class="sr-only" id="install-title">Putting AlienKeys on your keyboard</h2>
+    <ol class="install-steps">
+      <li class="install-step" data-from="0.03" data-to="0.40">
+        <span class="is-n">01</span>
+        <p class="is-title">Pull the old cap.</p>
+        <p class="is-body">Straight up. A keycap puller makes it easier.</p>
+      </li>
+      <li class="install-step" data-from="0.43" data-to="0.64">
+        <span class="is-n">02</span>
+        <p class="is-title">Line up the cross.</p>
+        <p class="is-body">AlienKeys use the MX-style cross stem most mechanical switches have.</p>
+      </li>
+      <li class="install-step install-step--last" data-from="0.68" data-to="1.01">
+        <span class="is-n">03</span>
+        <p class="is-title">Press it on.</p>
+        <p class="is-body">Push until it sits flat. Do the same for A, S, D and the spacebar.</p>
+      </li>
+    </ol>
+    <div class="install-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+</section>
+
 <section class="order" id="order" aria-labelledby="order-title">
   <div class="order-copy">
     <p class="label"><span>09</span> Order</p>
@@ -333,39 +333,50 @@
 </section>
 
 <section class="faq" id="faq" aria-labelledby="faq-title">
-  <h2 class="title-3" id="faq-title">Questions</h2>
-  <details>
-    <summary>Will it fit my keyboard?</summary>
-    <p>The keys use an MX-style cross stem, the stem most mechanical switches use. The spacebar is 6.25u (118&nbsp;mm), the usual size on full-size, TKL, 75% and 65% boards. Low-profile switches such as Kailh Choc won't fit.</p>
-  </details>
-  <details>
-    <summary>How do I put them on?</summary>
-    <p>Pull the old keycaps straight up (a keycap puller makes it easier), then press these on until they sit flat. The spacebar has a center stem plus two stabilizer stems, in the same places as a stock 6.25u spacebar.</p>
-  </details>
-  <details>
-    <summary>How long does a set take to print?</summary>
-    <p>About 4 h 40 min on one printer: 32 minutes for each of the four letter keys and 2 h 32 min for the spacebar.</p>
-  </details>
-  <details>
-    <summary>Are these photos?</summary>
-    <p>No. Every image on this page is a Blender render of the same files the printer uses, and the 3D view loads those files too. A printed set also shows fine 0.2&nbsp;mm layer lines up close.</p>
-  </details>
-  <details>
-    <summary>Who designed them?</summary>
-    <p>The sculpts are by 机械虫族 on MakerWorld. ItsTheLastCookie prints them in Baku.</p>
-  </details>
-  <details>
-    <summary>How do I order?</summary>
-    <p>Ordering isn't open yet. Follow ItsTheLastCookie on Twitch to hear when it opens.</p>
-  </details>
+  <div class="faq-head">
+    <p class="label"><span>10</span> Questions</p>
+    <h2 class="title-2" id="faq-title" data-split>Before you order.</h2>
+    <p class="faq-note">Something else? Ask ItsTheLastCookie on <a href="https://twitch.tv/itsthelastcookie" target="_blank" rel="noopener">Twitch</a>.</p>
+  </div>
+  <div class="faq-list">
+    <details>
+      <summary>Will it fit my keyboard?</summary>
+      <p>The keys use an MX-style cross stem, the stem most mechanical switches use. The spacebar is 6.25u (118&nbsp;mm), the usual size on full-size, TKL, 75% and 65% boards. Low-profile switches such as Kailh Choc won't fit.</p>
+    </details>
+    <details>
+      <summary>How do I put them on?</summary>
+      <p>Pull the old keycaps straight up (a keycap puller makes it easier), then press these on until they sit flat. The spacebar has a center stem plus two stabilizer stems, in the same places as a stock 6.25u spacebar.</p>
+    </details>
+    <details>
+      <summary>How long does a set take to print?</summary>
+      <p>About 4 h 40 min on one printer: 32 minutes for each of the four letter keys and 2 h 32 min for the spacebar.</p>
+    </details>
+    <details>
+      <summary>Are these photos?</summary>
+      <p>No. Every image on this page is a Blender render of the same files the printer uses, and the 3D view loads those files too. A printed set also shows fine 0.2&nbsp;mm layer lines up close.</p>
+    </details>
+    <details>
+      <summary>Who designed them?</summary>
+      <p>The sculpts are by 机械虫族 on MakerWorld. ItsTheLastCookie prints them in Baku.</p>
+    </details>
+    <details>
+      <summary>How do I order?</summary>
+      <p>Ordering isn't open yet. Follow ItsTheLastCookie on Twitch to hear when it opens.</p>
+    </details>
+  </div>
 </section>
 </main>
 
 <footer class="foot">
   <p class="foot-mark">AlienKeys</p>
-  <p>Printed by ItsTheLastCookie in Baku. <a href="https://twitch.tv/itsthelastcookie" target="_blank" rel="noopener">twitch.tv/itsthelastcookie</a></p>
-  <p>Keycap designs by 机械虫族 on MakerWorld.</p>
-  <p class="mono">Renders: Blender. 3D view: three.js. Type: Archivo, Martian Mono.</p>
+  <div class="foot-row">
+    <div class="foot-credits">
+      <p>Printed by ItsTheLastCookie in Baku. <a href="https://twitch.tv/itsthelastcookie" target="_blank" rel="noopener">twitch.tv/itsthelastcookie</a></p>
+      <p>Keycap designs by 机械虫族 on MakerWorld.</p>
+      <p class="mono">Renders: Blender. 3D view: three.js. Type: Archivo, Martian Mono.</p>
+    </div>
+    <a class="tl foot-top" href="#top"><span class="tl-t"><span data-t="Back to top">Back to top</span></span><svg class="tl-i tl-i--up" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 11V1.4M1.9 5.4 6 1.3l4.1 4.1"/></svg></a>
+  </div>
 </footer>
 
 <aside class="hud in-hero" aria-label="Keyboard shortcuts">

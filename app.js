@@ -459,6 +459,7 @@
   }
 
   const ph = { layer: $(".ph-layer"), z: $(".ph-z"), t: $(".ph-t"), g: $(".ph-g") };
+  const printHud = $(".print-hud");
   const printLines = fadeLines(".print-line");
   const PF = { start: 14, first: 50, done: 190, layers: 51, height: 10.07 };
   function printDone(f) {
@@ -485,6 +486,7 @@
       ph.z.textContent = Math.min(layers * 0.2, PF.height).toFixed(1);
       ph.t.textContent = `${String(Math.floor(secs / 60)).padStart(2, "0")}:${String(secs % 60).padStart(2, "0")}`;
       ph.g.textContent = (frac * 1.25).toFixed(2);
+      printHud.style.opacity = (1 - clamp((p - 0.8) / 0.04, 0, 1)).toFixed(3);
       showLines(printLines, p);
     },
   });
@@ -497,7 +499,7 @@
     n: 120,
     length: 2.6,
     eager: false,
-    priority: 4,
+    priority: 3,
     onProgress: (p) => {
       if ($(".install").classList.contains("no-canvas")) return;
       showLines(installSteps, p);
@@ -560,7 +562,7 @@
           end: () => "+=" + window.innerHeight * 1.5,
           pin: true,
           scrub: 0.5,
-          refreshPriority: 3,
+          refreshPriority: 4,
           onRefresh: boardOrigin,
         },
       });
@@ -819,7 +821,7 @@
   setShortcuts(shortcuts);
   hudToggle.addEventListener("click", () => setShortcuts(!shortcuts));
 
-  const stops = () => $$("#top, #dip, #surface, #spin, #print, #install, #board, .compare, .live, #black, #set, #order, #faq");
+  const stops = () => $$("#top, #dip, #surface, #spin, #print, #board, .compare, .live, #black, #set, #install, #order, #faq");
   function step(dir) {
     const list = stops();
     const tops = list.map(anchorTop);
