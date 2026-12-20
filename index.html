@@ -1,128 +1,236 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-color="white">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AlienKeys: Custom 3D-Printed Keycap Sets</title>
-<meta name="description" content="Hand-printed, alien-organic WASD + spacebar keycap sets. Made to order in Baku.">
-<link rel="stylesheet" href="style.css">
+<title>AlienKeys · Sculpted WASD and spacebar keycaps, printed in Baku</title>
+<meta name="description" content="AlienKeys: a set of five sculpted keycaps (W, A, S, D and a 6.25u spacebar) 3D printed in Baku, in white or black. 14.99 AZN per set.">
+<meta property="og:title" content="AlienKeys">
+<meta property="og:description" content="Sculpted W, A, S, D and spacebar keycaps, printed one set at a time in Baku.">
+<meta property="og:image" content="https://itsthelastcookie.github.io/AlienKeysShop/media/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/hero/white_space.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="vendor/lenis.min.js"></script>
+<script defer src="app.js?v=3"></script>
 </head>
 <body>
+<a class="skip" href="#set">Skip to the set</a>
 
-<div id="scroll-progress"></div>
-
-<nav id="navbar">
-  <span class="logo">ALIEN<span class="accent">KEYS</span></span>
-  <a href="#order" class="nav-cta">Order now</a>
+<nav class="nav" aria-label="Sections">
+  <a class="wordmark" href="#top">AlienKeys</a>
+  <ul class="nav-links">
+    <li><a href="#dip">Dip</a></li>
+    <li><a href="#surface">Surface</a></li>
+    <li><a href="#board">Board</a></li>
+    <li><a href="#set">Set</a></li>
+    <li><a href="#order">Order</a></li>
+  </ul>
 </nav>
 
-<section id="hero" class="section">
-  <div class="hero-inner">
-    <h1>Your keyboard isn't <em>supposed</em> to look like everyone else's.</h1>
-    <p class="sub">Hand-printed, alien-organic WASD + spacebar keycap sets.<br>Designed, printed and shipped by one person in Baku, not a factory.</p>
-    <a href="#order" class="btn-primary">Get a set: <span id="price-tag">14.99 ₼</span></a>
-    <img src="assets/set.png" alt="AlienKeys WASD and spacebar set" class="hero-img">
+<main>
+<header class="hero" id="top">
+  <div class="hero-stage">
+    <div class="hero-set" data-set="white">
+      <img class="layer" data-k="space" src="media/hero/white_space.webp" width="1772" height="1098" alt="White AlienKeys set: W, A, S and D keycaps floating above a sculpted spacebar" fetchpriority="high">
+      <img class="layer" data-k="s" src="media/hero/white_s.webp" width="1772" height="1098" alt="" fetchpriority="high">
+      <img class="layer" data-k="a" src="media/hero/white_a.webp" width="1772" height="1098" alt="" fetchpriority="high">
+      <img class="layer" data-k="d" src="media/hero/white_d.webp" width="1772" height="1098" alt="" fetchpriority="high">
+      <img class="layer" data-k="w" src="media/hero/white_w.webp" width="1772" height="1098" alt="" fetchpriority="high">
+    </div>
+    <div class="hero-set" data-set="black" aria-hidden="true">
+      <img class="layer" data-k="space" src="media/hero/black_space.webp" width="1772" height="1098" alt="" loading="lazy">
+      <img class="layer" data-k="s" src="media/hero/black_s.webp" width="1772" height="1098" alt="" loading="lazy">
+      <img class="layer" data-k="a" src="media/hero/black_a.webp" width="1772" height="1098" alt="" loading="lazy">
+      <img class="layer" data-k="d" src="media/hero/black_d.webp" width="1772" height="1098" alt="" loading="lazy">
+      <img class="layer" data-k="w" src="media/hero/black_w.webp" width="1772" height="1098" alt="" loading="lazy">
+    </div>
   </div>
-  <div class="scroll-hint">scroll ↓</div>
-</section>
 
-<section id="story" class="section dark">
-  <div class="inner">
-    <h2>Every keycap is grown, not stamped.</h2>
-    <p>Most keycaps on the market are injection-molded from the same five molds everyone else uses.
-    These aren't. The alien-organic surface is sculpted digitally and 3D printed layer by layer.
-    Every vein, pit and ridge is actually there, not a sticker or a paint job. Run your thumb over
-    the W key. You'll feel it.</p>
+  <div class="hero-info">
+    <p class="hero-lede">Sculpted W, A, S, D and spacebar keycaps. Printed one set at a time in Baku.</p>
+    <dl class="facts">
+      <div><dt>Set</dt><dd>5 keys</dd></div>
+      <div><dt>Price</dt><dd>14.99 ₼</dd></div>
+      <div><dt>Color</dt><dd><span class="color-now">White</span></dd></div>
+    </dl>
+    <p class="hero-hint mono">Try it: press <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></p>
+    <a class="key key--light hero-cta" href="#dip"><span class="key-legend" aria-hidden="true">S</span><span class="key-label">Watch them dip</span></a>
   </div>
-</section>
+  <h1 class="hero-title" aria-label="AlienKeys"><span class="mask"><span class="hero-word">Alien</span><span class="hero-word">Keys</span></span></h1>
+</header>
 
-<section id="gallery" class="section">
-  <div class="inner">
-    <h2>What's in the set</h2>
-    <div class="gallery-grid">
-      <div class="gallery-card">
-        <img src="assets/normalkey.png" alt="WASD keycap closeup">
-        <h3>4× WASD keycaps</h3>
-        <p>Cherry MX compatible stem. Same organic sculpt on every key, individually printed.</p>
-      </div>
-      <div class="gallery-card">
-        <img src="assets/spacebar.png" alt="Spacebar keycap closeup">
-        <h3>1× Spacebar</h3>
-        <p>Full-length sculpted spacebar, the centerpiece of the set.</p>
-      </div>
+<section class="dip" id="dip" aria-labelledby="dip-title">
+  <div class="dip-pin">
+    <canvas class="dip-canvas" aria-hidden="true"></canvas>
+    <img class="dip-still" src="media/dip/d/120.webp" width="1920" height="1080" alt="Black AlienKeys rising out of black liquid" loading="lazy">
+    <p class="label dip-label"><span>01</span> The dip</p>
+    <h2 class="sr-only" id="dip-title">White goes in, black comes out</h2>
+    <div class="dip-lines">
+      <p class="dip-line" data-from="0.03" data-to="0.40">White goes in.</p>
+      <p class="dip-line" data-from="0.50" data-to="0.80">Black comes out.</p>
+      <p class="dip-line dip-line--last" data-from="0.85" data-to="1.01">Same sculpt.<br>Pick a side.</p>
+    </div>
+    <div class="dip-scrub" aria-hidden="true">
+      <span class="dip-track"><span class="dip-fill"></span></span>
+      <span class="dip-count"><b>001</b> / 120</span>
     </div>
   </div>
 </section>
 
-<section id="reveal" class="reveal-section">
-  <div class="reveal-sticky">
-    <img src="assets/set_white.png" id="model-white" class="reveal-img" alt="White keycap set">
-    <img src="assets/set_black.png" id="model-black" class="reveal-img" alt="Black keycap set">
-    <div class="reveal-caption"><span id="reveal-label">White</span></div>
-  </div>
-</section>
-
-<section id="colors" class="section dark">
-  <div class="inner">
-    <h2>Pick your color</h2>
-    <p class="muted">Every set is printed to order. This isn't a stock shelf, it's a queue.</p>
-    <div class="swatch-row">
-      <div class="swatch" style="background:#5a6b43"><span>Moss Green</span></div>
-      <div class="swatch" style="background:#4a5568"><span>Slate Grey</span></div>
-      <div class="swatch" style="background:#6b4a52"><span>Clay Red</span></div>
-      <div class="swatch" style="background:#1d1a16; border:1px solid #3a342a"><span>Charcoal</span></div>
-      <div class="swatch" style="background:#d9d2bf; color:#1d1a16; text-shadow:none"><span>Bone White</span></div>
-      <div class="swatch custom-swatch"><span>Other eSUN color?<br>Ask before ordering</span></div>
+<section class="surface" id="surface" aria-labelledby="surface-title">
+  <div class="surface-pin">
+    <div class="surface-track">
+    <div class="surface-intro">
+      <p class="label"><span>02</span> Surface</p>
+      <h2 class="title-2" id="surface-title" data-split>Up close it gets weird.</h2>
+      <p class="body">The sculpt runs over the top and down the front of every key. It prints at 0.2&nbsp;mm layers, so a real set shows fine print lines where the light hits it.</p>
+    </div>
+      <figure class="shot shot--1">
+        <div class="shot-frame"><img src="media/surface/w-white.webp" srcset="media/surface/w-white-s.webp 900w, media/surface/w-white.webp 1800w" sizes="(max-width: 800px) 92vw, 44vw" width="1800" height="1012" alt="Macro of the white W keycap's sculpted top" loading="lazy"></div>
+        <figcaption><span class="mono">W</span> Top relief, white</figcaption>
+      </figure>
+      <figure class="shot shot--2">
+        <div class="shot-frame"><img src="media/surface/space-black.webp" srcset="media/surface/space-black-s.webp 900w, media/surface/space-black.webp 1800w" sizes="(max-width: 800px) 92vw, 38vw" width="1800" height="1012" alt="Low macro across the black spacebar's sculpted center" loading="lazy"></div>
+        <figcaption><span class="mono">Space</span> Center knot, black</figcaption>
+      </figure>
+      <figure class="shot shot--3">
+        <div class="shot-frame"><img src="media/surface/space-white.webp" srcset="media/surface/space-white-s.webp 900w, media/surface/space-white.webp 1800w" sizes="(max-width: 800px) 92vw, 50vw" width="1800" height="1012" alt="Low macro along the white spacebar with WASD keys blurred behind" loading="lazy"></div>
+        <figcaption><span class="mono">Space</span> Along the bar, white</figcaption>
+      </figure>
+      <figure class="shot shot--4">
+        <div class="shot-frame"><img src="media/surface/w-black.webp" srcset="media/surface/w-black-s.webp 900w, media/surface/w-black.webp 1800w" sizes="(max-width: 800px) 92vw, 36vw" width="1800" height="1012" alt="Macro of the black W keycap catching highlights" loading="lazy"></div>
+        <figcaption><span class="mono">W</span> Same key, black</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<section id="order" class="section order-section">
-  <div class="inner">
-    <h2>Get a set</h2>
-    <div class="order-card">
-      <div class="order-row">
-        <span>WASD + Spacebar set (5 pieces)</span>
-        <span class="price" id="price-tag-2">14.99 ₼</span>
+<section class="board" id="board" aria-labelledby="board-title">
+  <div class="board-pin">
+    <div class="board-media">
+      <img class="board-img" src="media/board/white-wide.webp" srcset="media/board/white-wide-s.webp 1200w, media/board/white-wide.webp 2400w" sizes="100vw" width="2400" height="1350" alt="A black 65% keyboard with white AlienKeys on W, A, S, D and the spacebar" loading="lazy">
+    </div>
+    <div class="board-copy">
+      <p class="label"><span>03</span> On the board</p>
+      <h2 class="title-2 board-title" id="board-title">Five keys. New board.</h2>
+      <ul class="ticks">
+        <li>MX-style cross stem</li>
+        <li>6.25u spacebar, 118&nbsp;mm long</li>
+        <li>Pulls off and presses on like any keycap</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="live">
+    <div class="live-frame">
+      <video class="live-video" muted loop playsinline preload="none" poster="media/video/wasd-poster.webp" width="1600" height="900" aria-label="Animation: the W, A, S, D and spacebar AlienKeys being pressed on a keyboard">
+        <source src="media/video/wasd.mp4" type="video/mp4">
+      </video>
+      <div class="live-legend" aria-hidden="true">
+        <span data-k="W">W</span><span data-k="A">A</span><span data-k="S">S</span><span data-k="D">D</span><span data-k="Space" class="wide">Space</span>
       </div>
-      <p class="muted small">Made to order: expect ~3-5 days before it ships depending on queue length.
-      Local pickup/delivery in Baku, or shipping within Azerbaijan arranged on order.</p>
-      <a href="#" id="order-link" target="_blank" class="btn-primary full">Order now (link TODO)</a>
-      <a href="https://twitch.tv/itsthelastcookie" target="_blank" class="btn-secondary full">Watch the stream</a>
+      <button class="key key--dark live-toggle" type="button" aria-pressed="false"><span class="key-label">Pause</span></button>
+    </div>
+    <p class="live-caption mono">The legend lights up with the key being pressed in the clip.</p>
+  </div>
+</section>
+
+<section class="black" id="black" aria-labelledby="black-title">
+  <svg class="waterline" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 L1440 80 L1440 160 L0 160 Z"/></svg>
+  <div class="black-inner">
+    <div class="black-copy">
+      <p class="label"><span>04</span> Black</p>
+      <h2 class="title-2" id="black-title" data-split>Or go full black.</h2>
+      <p class="body">Black picks up a highlight on every ridge of the sculpt. On a white board it is the first thing anyone looks at.</p>
+    </div>
+    <div class="black-media">
+      <img src="media/board/black-close.webp" srcset="media/board/black-close-s.webp 1200w, media/board/black-close.webp 2400w" sizes="(max-width: 800px) 100vw, 70vw" width="2400" height="1350" alt="Black AlienKeys on a white keyboard, close up" loading="lazy">
     </div>
   </div>
 </section>
 
-<section id="faq" class="section">
-  <div class="inner">
-    <h2>FAQ</h2>
-    <details>
-      <summary>Will these fit my keyboard?</summary>
-      <p>Standard Cherry MX-compatible stem, fits most mechanical keyboards. Not compatible with
-      laptop/scissor-switch or low-profile keyboards.</p>
-    </details>
-    <details>
-      <summary>Why isn't this cheaper? It's just plastic.</summary>
-      <p>Each set is roughly 4.5 hours of actual print time on one printer, one set at a time,
-      not stamped out by the thousand. You're paying for the design, the machine time, and a
-      one-person operation that actually answers messages.</p>
-    </details>
-    <details>
-      <summary>Can I get a different key, not WASD?</summary>
-      <p>Ask in Discord: single extra keys (ESC, arrows, etc.) can be printed on request.</p>
-    </details>
-    <details>
-      <summary>What if a key fails or breaks?</summary>
-      <p>If something arrives damaged or doesn't fit, message in Discord and it'll be reprinted.
-      No hassle.</p>
-    </details>
+<section class="set" id="set" aria-labelledby="set-title">
+  <div class="set-head">
+    <p class="label"><span>05</span> The set</p>
+    <h2 class="title-2" id="set-title" data-split>Five keys per set.</h2>
+    <div class="switch" role="group" aria-label="Choose a color">
+      <button class="key key--light" type="button" data-color="white" aria-pressed="true"><span class="key-legend" aria-hidden="true">A</span><span class="key-label">White</span></button>
+      <button class="key key--dark" type="button" data-color="black" aria-pressed="false"><span class="key-legend" aria-hidden="true">D</span><span class="key-label">Black</span></button>
+    </div>
+  </div>
+  <div class="set-body">
+    <div class="set-figure">
+      <img class="flat" data-flat="white" src="media/set/white.webp" srcset="media/set/white-s.webp 1000w, media/set/white.webp 2000w" sizes="(max-width: 800px) 100vw, 62vw" width="2000" height="1250" alt="Top view of the white set: W, A, S, D and spacebar" loading="lazy">
+      <img class="flat" data-flat="black" src="media/set/black.webp" srcset="media/set/black-s.webp 1000w, media/set/black.webp 2000w" sizes="(max-width: 800px) 100vw, 62vw" width="2000" height="1250" alt="Top view of the black set: W, A, S, D and spacebar" loading="lazy">
+      <div class="callouts" aria-hidden="true"></div>
+    </div>
+    <dl class="specs">
+      <div><dt>In the set</dt><dd>W, A, S, D, spacebar</dd></div>
+      <div><dt>Key size</dt><dd>18.0 × 18.2 mm, 10.1 mm tall</dd></div>
+      <div><dt>Spacebar</dt><dd>6.25u, 118.1 × 19.0 mm</dd></div>
+      <div><dt>Stem</dt><dd>MX-style cross</dd></div>
+      <div><dt>Layers</dt><dd>0.2 mm</dd></div>
+      <div><dt>Colors</dt><dd>White, black</dd></div>
+      <div><dt>Printed</dt><dd>In Baku, on a Bambu Lab A1</dd></div>
+    </dl>
   </div>
 </section>
 
-<footer>
-  <p>AlienKeys: one printer, one person, Baku.</p>
+<section class="order" id="order" aria-labelledby="order-title">
+  <div class="order-copy">
+    <p class="label"><span>06</span> Order</p>
+    <h2 class="sr-only" id="order-title">Order a set</h2>
+    <p class="price"><span class="price-num">14.99</span><span class="price-cur">₼</span></p>
+    <p class="order-what">One set: W, A, S, D and a 6.25u spacebar, in <span class="color-now-lc">white</span> or <span class="color-other-lc">black</span>.</p>
+    <div class="order-actions">
+      <button class="key key--light key--space" type="button" disabled aria-describedby="order-note"><span class="key-legend" aria-hidden="true">Space</span><span class="key-label">Ordering opens soon</span></button>
+      <a class="key key--dark" href="https://twitch.tv/itsthelastcookie" target="_blank" rel="noopener"><span class="key-legend" aria-hidden="true">Twitch</span><span class="key-label">Follow ItsTheLastCookie</span></a>
+    </div>
+    <p class="order-note" id="order-note">Not taking orders yet. This button goes live when ordering opens.</p>
+  </div>
+  <div class="order-media">
+    <img class="order-img" data-c="white" src="media/hero/white_all.webp" width="1772" height="1098" alt="The white set" loading="lazy">
+    <img class="order-img" data-c="black" src="media/hero/black_all.webp" width="1772" height="1098" alt="The black set" loading="lazy">
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <h2 class="title-3" id="faq-title">Questions</h2>
+  <details>
+    <summary>Will it fit my keyboard?</summary>
+    <p>The keys use an MX-style cross stem, the stem most mechanical switches use. The spacebar is 6.25u (118&nbsp;mm), the usual size on full-size, TKL, 75% and 65% boards. Low-profile switches such as Kailh Choc won't fit.</p>
+  </details>
+  <details>
+    <summary>Are these photos?</summary>
+    <p>No. Every image on this page is a Blender render made from the same files the printer uses. A printed set also shows fine 0.2&nbsp;mm layer lines up close.</p>
+  </details>
+  <details>
+    <summary>How do I order?</summary>
+    <p>Ordering isn't open yet. Follow ItsTheLastCookie on Twitch to hear when it opens.</p>
+  </details>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="foot-mark">AlienKeys</p>
+  <p>Designed and printed by ItsTheLastCookie in Baku. <a href="https://twitch.tv/itsthelastcookie" target="_blank" rel="noopener">twitch.tv/itsthelastcookie</a></p>
+  <p class="mono">Renders: Blender. Type: Archivo, Martian Mono.</p>
 </footer>
 
-<script src="app.js"></script>
+<aside class="hud in-hero" aria-label="Keyboard shortcuts">
+  <div class="hud-keys">
+    <button class="cap" type="button" data-act="W" aria-label="Previous section (W)">W</button>
+    <button class="cap" type="button" data-act="A" aria-label="White set (A)">A</button>
+    <button class="cap" type="button" data-act="S" aria-label="Next section (S)">S</button>
+    <button class="cap" type="button" data-act="D" aria-label="Black set (D)">D</button>
+  </div>
+  <p class="hud-text mono">W/S move · A/D color</p>
+  <button class="hud-toggle mono" type="button" aria-pressed="true">Shortcuts on</button>
+</aside>
 </body>
 </html>
