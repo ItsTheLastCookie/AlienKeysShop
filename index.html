@@ -20,13 +20,13 @@
 <link rel="apple-touch-icon" href="media/icon-180.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/hero/white_space.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"AlienKeys WASD and spacebar keycap set","description":"Five sculpted 3D-printed keycaps: W, A, S, D and a 6.25u spacebar, in white or black.","brand":{"@type":"Brand","name":"AlienKeys"},"image":["https://itsthelastcookie.github.io/AlienKeysShop/media/og.jpg"],"offers":{"@type":"Offer","price":"5.99","priceCurrency":"AZN"}}</script>
 <script defer src="vendor/gsap.min.js"></script>
 <script defer src="vendor/ScrollTrigger.min.js"></script>
 <script defer src="vendor/lenis.min.js"></script>
-<script defer src="app.js?v=7"></script>
+<script defer src="app.js?v=8"></script>
 </head>
 <body>
 <a class="skip" href="#set">Skip to the set</a>
@@ -37,6 +37,7 @@
     <li><a class="tl" href="#dip"><span class="tl-t"><span data-t="Dip">Dip</span></span></a></li>
     <li><a class="tl" href="#spin"><span class="tl-t"><span data-t="3D">3D</span></span></a></li>
     <li><a class="tl" href="#print"><span class="tl-t"><span data-t="Print">Print</span></span></a></li>
+    <li><a class="tl" href="#install"><span class="tl-t"><span data-t="Install">Install</span></span></a></li>
     <li><a class="tl" href="#board"><span class="tl-t"><span data-t="Board">Board</span></span></a></li>
     <li><a class="tl" href="#order"><span class="tl-t"><span data-t="Order">Order</span></span></a></li>
   </ul>
@@ -165,18 +166,63 @@
 <section class="print" id="print" aria-labelledby="print-title">
   <div class="print-pin">
     <canvas class="print-canvas" aria-hidden="true"></canvas>
-    <img class="print-still" src="media/print/d/120.webp" width="1920" height="1080" alt="A finished W key on the print bed, with the nozzle lifted away" loading="lazy">
-    <div class="print-copy">
-      <p class="label"><span>04</span> The print</p>
-      <h2 class="title-2" id="print-title" data-split>0.2 mm at a time.</h2>
-      <p class="body">A W key is about 50 layers and 32 minutes on the printer. The whole set takes 4 h 40 min and 16 g of PLA.</p>
+    <img class="print-still" src="media/print/d/240.webp" width="1920" height="1080" alt="The finished set on the print bed: W, A, S and D in a row with the spacebar behind them" loading="lazy">
+    <p class="label print-label"><span>04</span> The print</p>
+    <h2 class="sr-only" id="print-title">How a set gets printed</h2>
+    <div class="print-lines">
+      <div class="print-line" data-from="0.05" data-to="0.22">
+        <p class="pl-title">Layer one.</p>
+        <p class="pl-body">Every key starts as a thin outline on the plate.</p>
+      </div>
+      <div class="print-line" data-from="0.27" data-to="0.56">
+        <p class="pl-title">Layer by layer.</p>
+        <p class="pl-body">About 50 layers per key, 0.2&nbsp;mm each. The walls and the cross stem go up together.</p>
+      </div>
+      <div class="print-line" data-from="0.60" data-to="0.79">
+        <p class="pl-title">Sculpt last.</p>
+        <p class="pl-body">The sculpted top is the last part to print. One key takes 32 minutes.</p>
+      </div>
+      <div class="print-line print-line--last" data-from="0.86" data-to="1.01">
+        <p class="pl-title">Five keys.<br>4&nbsp;h 40&nbsp;min.</p>
+        <p class="pl-body">The whole set uses 16&nbsp;g of PLA.</p>
+      </div>
     </div>
-    <dl class="print-hud" aria-hidden="true">
-      <div><dt>Layer</dt><dd><b class="ph-layer">00</b><span>/50</span></dd></div>
-      <div><dt>Height</dt><dd><b class="ph-z">0.0</b><span> mm</span></dd></div>
-      <div><dt>Time</dt><dd><b class="ph-t">00:00</b><span>/32:00</span></dd></div>
-      <div><dt>PLA</dt><dd><b class="ph-g">0.00</b><span>/1.25 g</span></dd></div>
-    </dl>
+    <div class="print-hud" aria-hidden="true">
+      <p class="ph-what">W key</p>
+      <dl>
+        <div><dt>Layer</dt><dd><b class="ph-layer">00</b><span>/51</span></dd></div>
+        <div><dt>Height</dt><dd><b class="ph-z">0.0</b><span> mm</span></dd></div>
+        <div><dt>Time</dt><dd><b class="ph-t">00:00</b><span>/32:00</span></dd></div>
+        <div><dt>PLA</dt><dd><b class="ph-g">0.00</b><span>/1.25 g</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="install" id="install" aria-labelledby="install-title">
+  <div class="install-pin">
+    <canvas class="install-canvas" aria-hidden="true"></canvas>
+    <img class="install-still" src="media/install/d/120.webp" width="1920" height="1080" alt="A white AlienKeys W keycap fitted among dark stock keycaps" loading="lazy">
+    <p class="label install-label"><span>05</span> Install</p>
+    <h2 class="sr-only" id="install-title">Putting AlienKeys on your keyboard</h2>
+    <ol class="install-steps">
+      <li class="install-step" data-from="0.03" data-to="0.40">
+        <span class="is-n">01</span>
+        <p class="is-title">Pull the old cap.</p>
+        <p class="is-body">Straight up. A keycap puller makes it easier.</p>
+      </li>
+      <li class="install-step" data-from="0.43" data-to="0.64">
+        <span class="is-n">02</span>
+        <p class="is-title">Line up the cross.</p>
+        <p class="is-body">AlienKeys use the MX-style cross stem most mechanical switches have.</p>
+      </li>
+      <li class="install-step install-step--last" data-from="0.68" data-to="1.01">
+        <span class="is-n">03</span>
+        <p class="is-title">Press it on.</p>
+        <p class="is-body">Push until it sits flat. Do the same for A, S, D and the spacebar.</p>
+      </li>
+    </ol>
+    <div class="install-dots" aria-hidden="true"><span></span><span></span><span></span></div>
   </div>
 </section>
 
@@ -186,7 +232,7 @@
       <img class="board-img" src="media/board/white-wide.webp" srcset="media/board/white-wide-s.webp 1200w, media/board/white-wide.webp 2400w" sizes="100vw" width="2400" height="1350" alt="A black 65% keyboard with white AlienKeys on W, A, S, D and the spacebar" loading="lazy">
     </div>
     <div class="board-copy">
-      <p class="label"><span>05</span> On the board</p>
+      <p class="label"><span>06</span> On the board</p>
       <h2 class="title-2 board-title" id="board-title">Five keys. New board.</h2>
       <ul class="ticks">
         <li>MX-style cross stem</li>
@@ -229,7 +275,7 @@
   <svg class="waterline" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 L1440 80 L1440 160 L0 160 Z"/></svg>
   <div class="black-inner">
     <div class="black-copy">
-      <p class="label"><span>06</span> Black</p>
+      <p class="label"><span>07</span> Black</p>
       <h2 class="title-2" id="black-title" data-split>Or go full black.</h2>
       <p class="body">Black picks up a highlight on every ridge of the sculpt. On a white board it is the first thing anyone looks at.</p>
     </div>
@@ -241,7 +287,7 @@
 
 <section class="set" id="set" aria-labelledby="set-title">
   <div class="set-head">
-    <p class="label"><span>07</span> The set</p>
+    <p class="label"><span>08</span> The set</p>
     <h2 class="title-2" id="set-title" data-split>Five keys per set.</h2>
     <div class="switch" role="group" aria-label="Choose a color">
       <button class="tl sw" type="button" data-color="white" aria-pressed="true"><span class="sw-dot" aria-hidden="true"></span><span class="tl-t"><span data-t="White">White</span></span></button>
@@ -268,7 +314,7 @@
 
 <section class="order" id="order" aria-labelledby="order-title">
   <div class="order-copy">
-    <p class="label"><span>08</span> Order</p>
+    <p class="label"><span>09</span> Order</p>
     <h2 class="sr-only" id="order-title">Order a set</h2>
     <p class="price"><span class="price-num">5.99</span><span class="price-cur">₼</span></p>
     <p class="order-what">One set: W, A, S, D and a 6.25u spacebar, in <span class="color-now-lc">white</span> or <span class="color-other-lc">black</span>.</p>

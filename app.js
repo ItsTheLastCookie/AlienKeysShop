@@ -441,44 +441,68 @@
     n: 120,
     length: 3.2,
     eager: true,
-    priority: 6,
+    priority: 7,
     onProgress: (p, i) => {
       dipCount.textContent = String(i + 1).padStart(3, "0");
       dipFill.style.transform = `scaleY(${p.toFixed(4)})`;
-      dipLines.forEach((l) => {
-        const o = lineOpacity(p, l.from, l.to);
-        l.el.style.opacity = o.toFixed(3);
-        l.el.style.transform = `translate3d(0, ${((1 - o) * 34).toFixed(1)}px, 0)`;
-      });
+      showLines(dipLines, p);
     },
   });
 
+  const fadeLines = (sel) => $$(sel).map((el) => ({ el, from: parseFloat(el.dataset.from), to: parseFloat(el.dataset.to) }));
+  function showLines(lines, p) {
+    lines.forEach((l) => {
+      const o = lineOpacity(p, l.from, l.to);
+      l.el.style.opacity = o.toFixed(3);
+      l.el.style.transform = `translate3d(0, ${((1 - o) * 34).toFixed(1)}px, 0)`;
+    });
+  }
+
   const ph = { layer: $(".ph-layer"), z: $(".ph-z"), t: $(".ph-t"), g: $(".ph-g") };
-  const P0 = 7;
-  const P1 = 102;
+  const printLines = fadeLines(".print-line");
+  const PF = { start: 14, first: 50, done: 190, layers: 51, height: 10.07 };
+  function printDone(f) {
+    if (f < PF.start) return [0, 0];
+    if (f < PF.first) return [1, (f - PF.start) / (PF.first - PF.start) / PF.layers];
+    if (f < PF.done) {
+      const q = ((f - PF.first) / (PF.done - PF.first)) * (PF.layers - 1);
+      const n = Math.min(PF.layers, 2 + Math.floor(q));
+      return [n, (n - 1 + (q - Math.floor(q))) / PF.layers];
+    }
+    return [PF.layers, 1];
+  }
   scrubber({
     section: $(".print"),
     dir: "print",
+    n: 240,
+    length: 4.2,
+    eager: false,
+    priority: 5,
+    onProgress: (p, i) => {
+      const [layers, frac] = printDone(i + 1);
+      const secs = Math.round(frac * 32 * 60);
+      ph.layer.textContent = String(layers).padStart(2, "0");
+      ph.z.textContent = Math.min(layers * 0.2, PF.height).toFixed(1);
+      ph.t.textContent = `${String(Math.floor(secs / 60)).padStart(2, "0")}:${String(secs % 60).padStart(2, "0")}`;
+      ph.g.textContent = (frac * 1.25).toFixed(2);
+      showLines(printLines, p);
+    },
+  });
+
+  const installSteps = fadeLines(".install-step");
+  const installDots = $$(".install-dots span");
+  scrubber({
+    section: $(".install"),
+    dir: "install",
     n: 120,
     length: 2.6,
     eager: false,
     priority: 4,
-    onProgress: (p, i) => {
-      const f = i + 1;
-      let layers = 0;
-      let frac = 0;
-      if (f >= P1) {
-        layers = 50;
-        frac = 1;
-      } else if (f >= P0) {
-        frac = (f - P0 + 1) / (P1 - P0);
-        layers = clamp(Math.ceil(frac * 50), 1, 50);
-      }
-      const secs = Math.round(frac * 32 * 60);
-      ph.layer.textContent = String(layers).padStart(2, "0");
-      ph.z.textContent = (layers * 0.2).toFixed(1);
-      ph.t.textContent = `${String(Math.floor(secs / 60)).padStart(2, "0")}:${String(secs % 60).padStart(2, "0")}`;
-      ph.g.textContent = (frac * 1.25).toFixed(2);
+    onProgress: (p) => {
+      if ($(".install").classList.contains("no-canvas")) return;
+      showLines(installSteps, p);
+      const step = p < 0.415 ? 0 : p < 0.66 ? 1 : 2;
+      installDots.forEach((d, k) => d.classList.toggle("on", k <= step));
     },
   });
 
@@ -505,7 +529,7 @@
           end: () => "+=" + distance(),
           pin: true,
           scrub: 0.6,
-          refreshPriority: 5,
+          refreshPriority: 6,
           invalidateOnRefresh: true,
         },
       });
@@ -795,7 +819,7 @@
   setShortcuts(shortcuts);
   hudToggle.addEventListener("click", () => setShortcuts(!shortcuts));
 
-  const stops = () => $$("#top, #dip, #surface, #spin, #print, #board, .compare, .live, #black, #set, #order, #faq");
+  const stops = () => $$("#top, #dip, #surface, #spin, #print, #install, #board, .compare, .live, #black, #set, #order, #faq");
   function step(dir) {
     const list = stops();
     const tops = list.map(anchorTop);
