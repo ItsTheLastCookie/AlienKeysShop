@@ -461,10 +461,9 @@
   const ph = { layer: $(".ph-layer"), z: $(".ph-z"), t: $(".ph-t"), g: $(".ph-g") };
   const printHud = $(".print-hud");
   const printLines = fadeLines(".print-line");
-  const PF = { start: 14, first: 50, done: 190, layers: 51, height: 10.07 };
+  const PF = { first: 50, done: 190, layers: 51, height: 10.07, th0: 0.7 };
   function printDone(f) {
-    if (f < PF.start) return [0, 0];
-    if (f < PF.first) return [1, (f - PF.start) / (PF.first - PF.start) / PF.layers];
+    if (f < PF.first) return [1, (PF.th0 + ((1 - PF.th0) * (f - 1)) / (PF.first - 1)) / PF.layers];
     if (f < PF.done) {
       const q = ((f - PF.first) / (PF.done - PF.first)) * (PF.layers - 1);
       const n = Math.min(PF.layers, 2 + Math.floor(q));
