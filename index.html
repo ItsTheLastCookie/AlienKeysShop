@@ -20,13 +20,13 @@
 <link rel="apple-touch-icon" href="media/icon-180.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/hero/white_space.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"AlienKeys WASD and spacebar keycap set","description":"Five sculpted 3D-printed keycaps: W, A, S, D and a 6.25u spacebar, in white or black.","brand":{"@type":"Brand","name":"AlienKeys"},"image":["https://itsthelastcookie.github.io/AlienKeysShop/media/og.jpg"],"offers":{"@type":"Offer","price":"5.99","priceCurrency":"AZN"}}</script>
 <script defer src="vendor/gsap.min.js"></script>
 <script defer src="vendor/ScrollTrigger.min.js"></script>
 <script defer src="vendor/lenis.min.js"></script>
-<script defer src="app.js?v=4"></script>
+<script defer src="app.js?v=5"></script>
 </head>
 <body>
 <a class="skip" href="#set">Skip to the set</a>
@@ -34,15 +34,15 @@
 <nav class="nav" aria-label="Main">
   <a class="wordmark" href="#top">AlienKeys</a>
   <ul class="nav-links">
-    <li><a href="#dip">Dip</a></li>
-    <li><a href="#spin">3D</a></li>
-    <li><a href="#print">Print</a></li>
-    <li><a href="#board">Board</a></li>
-    <li><a href="#order">Order</a></li>
+    <li><a class="tl" href="#dip"><span class="tl-t"><span data-t="Dip">Dip</span></span></a></li>
+    <li><a class="tl" href="#spin"><span class="tl-t"><span data-t="3D">3D</span></span></a></li>
+    <li><a class="tl" href="#print"><span class="tl-t"><span data-t="Print">Print</span></span></a></li>
+    <li><a class="tl" href="#board"><span class="tl-t"><span data-t="Board">Board</span></span></a></li>
+    <li><a class="tl" href="#order"><span class="tl-t"><span data-t="Order">Order</span></span></a></li>
   </ul>
   <div class="nav-tools">
-    <button class="nav-sound mono" type="button" aria-pressed="false">Sound off</button>
-    <a class="nav-live mono" href="https://twitch.tv/itsthelastcookie" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span><span class="live-text">Twitch</span></a>
+    <button class="tl nav-sound" type="button" aria-pressed="false"><span class="tl-t"><span data-t="Sound off">Sound off</span></span></button>
+    <a class="tl nav-live" href="https://twitch.tv/itsthelastcookie" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span><span class="tl-t"><span class="live-text" data-t="Twitch">Twitch</span></span></a>
   </div>
 </nav>
 
@@ -73,7 +73,7 @@
       <div><dt>Color</dt><dd><span class="color-now">White</span></dd></div>
     </dl>
     <p class="hero-hint mono">Try it: press <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></p>
-    <a class="key key--light hero-cta" href="#dip"><span class="key-legend" aria-hidden="true">S</span><span class="key-label">Watch them dip</span></a>
+    <a class="disc hero-cta" href="#dip"><span class="disc-t">Watch them dip</span><svg class="disc-i disc-i--down" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 1v9.6M1.9 6.6 6 10.7l4.1-4.1"/></svg></a>
   </div>
   <h1 class="hero-title" aria-label="AlienKeys"><span class="mask"><span class="hero-word">Alien</span><span class="hero-word">Keys</span></span></h1>
 </header>
@@ -130,15 +130,21 @@
     <h2 class="title-2" id="spin-title" data-split>Turn it over.</h2>
     <p class="body">This is the model the printer uses. Drag to spin it, or flip it to see the cross stem underneath.</p>
     <div class="spin-controls">
-      <div class="spin-group" role="group" aria-label="Which key">
-        <button class="key key--dark key--sm" type="button" data-model="w" aria-pressed="true"><span class="key-label">W key</span></button>
-        <button class="key key--dark key--sm" type="button" data-model="space" aria-pressed="false"><span class="key-label">Spacebar</span></button>
+      <div class="ctl-row">
+        <span class="ctl-k" id="ctl-key">Key</span>
+        <div class="seg" role="group" aria-labelledby="ctl-key">
+          <button class="tl" type="button" data-model="w" aria-pressed="true"><span class="tl-t"><span data-t="W key">W key</span></span></button>
+          <button class="tl" type="button" data-model="space" aria-pressed="false"><span class="tl-t"><span data-t="Spacebar">Spacebar</span></span></button>
+        </div>
       </div>
-      <div class="spin-group" role="group" aria-label="View">
-        <button class="key key--dark key--sm" type="button" data-act="flip" aria-pressed="false"><span class="key-label">Show bottom</span></button>
-        <button class="key key--dark key--sm" type="button" data-act="spin" aria-pressed="false"><span class="key-label">Pause spin</span></button>
+      <div class="ctl-row">
+        <span class="ctl-k" id="ctl-view">View</span>
+        <div class="ctl-acts" role="group" aria-labelledby="ctl-view">
+          <button class="tl" type="button" data-act="flip" aria-pressed="false"><span class="tl-t"><span data-t="Show bottom">Show bottom</span></span></button>
+          <button class="tl" type="button" data-act="spin" aria-pressed="false"><span class="tl-t"><span data-t="Pause spin">Pause spin</span></span></button>
+        </div>
       </div>
-      <a class="key key--light key--sm spin-ar" href="#spin" hidden><span class="key-label">See it on your desk</span></a>
+      <a class="tl spin-ar" href="#spin" hidden><span class="tl-t"><span data-t="See it on your desk">See it on your desk</span></span><svg class="tl-i tl-i--out" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.2 9.8 9.8 2.2M3.8 2.2h6v6"/></svg></a>
     </div>
   </div>
   <div class="spin-stage">
@@ -212,7 +218,7 @@
       <div class="live-legend" aria-hidden="true">
         <span data-k="W">W</span><span data-k="A">A</span><span data-k="S">S</span><span data-k="D">D</span><span data-k="Space" class="wide">Space</span>
       </div>
-      <button class="key key--dark live-toggle" type="button" aria-pressed="false"><span class="key-label">Pause</span></button>
+      <button class="tl live-toggle" type="button" aria-pressed="false"><span class="tl-t"><span data-t="Pause">Pause</span></span></button>
     </div>
     <p class="live-caption mono">The legend lights up with the key being pressed in the clip.</p>
   </div>
@@ -237,8 +243,8 @@
     <p class="label"><span>07</span> The set</p>
     <h2 class="title-2" id="set-title" data-split>Five keys per set.</h2>
     <div class="switch" role="group" aria-label="Choose a color">
-      <button class="key key--light" type="button" data-color="white" aria-pressed="true"><span class="key-legend" aria-hidden="true">A</span><span class="key-label">White</span></button>
-      <button class="key key--dark" type="button" data-color="black" aria-pressed="false"><span class="key-legend" aria-hidden="true">D</span><span class="key-label">Black</span></button>
+      <button class="tl sw" type="button" data-color="white" aria-pressed="true"><span class="sw-dot" aria-hidden="true"></span><span class="tl-t"><span data-t="White">White</span></span></button>
+      <button class="tl sw" type="button" data-color="black" aria-pressed="false"><span class="sw-dot" aria-hidden="true"></span><span class="tl-t"><span data-t="Black">Black</span></span></button>
     </div>
   </div>
   <div class="set-body">
@@ -266,10 +272,12 @@
     <p class="price"><span class="price-num">5.99</span><span class="price-cur">₼</span></p>
     <p class="order-what">One set: W, A, S, D and a 6.25u spacebar, in <span class="color-now-lc">white</span> or <span class="color-other-lc">black</span>.</p>
     <div class="order-actions">
-      <button class="key key--light key--space" type="button" disabled aria-describedby="order-note"><span class="key-legend" aria-hidden="true">Space</span><span class="key-label">Ordering opens soon</span></button>
-      <a class="key key--dark" href="https://twitch.tv/itsthelastcookie" target="_blank" rel="noopener"><span class="key-legend" aria-hidden="true">Twitch</span><span class="key-label">Follow ItsTheLastCookie</span></a>
+      <div class="order-status">
+        <p class="order-soon">Ordering opens soon</p>
+        <p class="order-note">Not taking orders yet. Follow ItsTheLastCookie on Twitch to hear when it opens.</p>
+      </div>
+      <a class="disc disc--out" href="https://twitch.tv/itsthelastcookie" target="_blank" rel="noopener"><span class="disc-t">Follow on Twitch</span><svg class="disc-i disc-i--out" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.2 9.8 9.8 2.2M3.8 2.2h6v6"/></svg></a>
     </div>
-    <p class="order-note" id="order-note">Not taking orders yet. This button goes live when ordering opens.</p>
   </div>
   <div class="order-media">
     <img class="order-img" data-c="white" src="media/hero/white_all.webp" width="1772" height="1098" alt="The white set" loading="lazy">
@@ -321,7 +329,7 @@
     <button class="cap" type="button" data-act="D" aria-label="Black set (D)">D</button>
   </div>
   <p class="hud-text mono">W/S move · A/D color</p>
-  <button class="hud-toggle mono" type="button" aria-pressed="true">Shortcuts on</button>
+  <button class="tl hud-toggle" type="button" aria-pressed="true"><span class="tl-t"><span data-t="Shortcuts on">Shortcuts on</span></span></button>
 </aside>
 </body>
 </html>

@@ -6,6 +6,15 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const setLabel = (el, text) => {
+    const t = $("[data-t]", el);
+    if (!t) {
+      el.textContent = text;
+      return;
+    }
+    t.textContent = text;
+    t.dataset.t = text;
+  };
   const store = {
     get(k) {
       try {
@@ -105,10 +114,10 @@
   const soundBtn = $(".nav-sound");
   function setSound(v) {
     soundBtn.setAttribute("aria-pressed", String(v));
-    soundBtn.textContent = v ? "Sound on" : "Sound off";
+    setLabel(soundBtn, v ? "Sound on" : "Sound off");
     store.set("ak-sound", v ? "on" : "off");
     sound.setOn(v).catch(() => {
-      soundBtn.textContent = "No sound here";
+      setLabel(soundBtn, "No sound here");
       soundBtn.disabled = true;
     });
   }
@@ -118,7 +127,7 @@
   });
   if (store.get("ak-sound") === "on") {
     soundBtn.setAttribute("aria-pressed", "true");
-    soundBtn.textContent = "Sound on";
+    setLabel(soundBtn, "Sound on");
     const arm = () => {
       setSound(true);
       window.removeEventListener("pointerdown", arm);
@@ -127,8 +136,8 @@
     window.addEventListener("pointerdown", arm);
     window.addEventListener("keydown", arm);
   }
-  $$(".key, .cap").forEach((el) => {
-    const big = el.classList.contains("key--space");
+  $$(".tl, .disc, .cap").forEach((el) => {
+    const big = el.classList.contains("disc");
     el.addEventListener("pointerdown", () => {
       if (!el.disabled) sound.play(big ? "sd" : "kd", 0.8);
     });
@@ -138,7 +147,6 @@
   });
 
   const live = $(".nav-live");
-  const liveText = $(".live-text", live);
   function checkLive() {
     if (document.visibilityState === "hidden" || !window.fetch) return;
     const ctrl = window.AbortController ? new AbortController() : null;
@@ -148,7 +156,7 @@
       .then(([ok, t]) => {
         const isLive = ok && t.length > 0 && t.length < 80 && !/offline|error|not found|no user|invalid/i.test(t);
         live.classList.toggle("is-live", isLive);
-        liveText.textContent = isLive ? "Live now" : "Twitch";
+        setLabel(live, isLive ? "Live now" : "Twitch");
         live.setAttribute("aria-label", isLive ? `ItsTheLastCookie is live on Twitch now, up for ${t}` : "ItsTheLastCookie on Twitch");
       })
       .catch(() => {})
@@ -596,7 +604,7 @@
   let spinPaused = reduce;
   function syncSpinUi() {
     spinBtn.setAttribute("aria-pressed", String(spinPaused));
-    $(".key-label", spinBtn).textContent = spinPaused ? (reduce ? "Start spin" : "Resume spin") : "Pause spin";
+    setLabel(spinBtn, spinPaused ? (reduce ? "Start spin" : "Resume spin") : "Pause spin");
   }
   syncSpinUi();
   function spinFailed() {
@@ -613,7 +621,7 @@
       return;
     }
     spinStatus.textContent = "Loading 3D model";
-    import("./viewer.js?v=4")
+    import("./viewer.js?v=5")
       .then((m) => m.mountViewer(spin, { color: root.dataset.color, reduce }))
       .then((v) => {
         viewer = v;
@@ -640,7 +648,7 @@
   flipBtn.addEventListener("click", () => {
     const on = flipBtn.getAttribute("aria-pressed") !== "true";
     flipBtn.setAttribute("aria-pressed", String(on));
-    $(".key-label", flipBtn).textContent = on ? "Show top" : "Show bottom";
+    setLabel(flipBtn, on ? "Show top" : "Show bottom");
     if (viewer) viewer.setFlip(on);
   });
   spinBtn.addEventListener("click", () => {
@@ -703,7 +711,7 @@
   }
   function setPausedUi(paused) {
     toggle.setAttribute("aria-pressed", String(paused));
-    $(".key-label", toggle).textContent = paused ? "Play" : "Pause";
+    setLabel(toggle, paused ? "Play" : "Pause");
   }
   function playIfAllowed() {
     if (liveVisible && !userPaused) {
@@ -765,7 +773,7 @@
     shortcuts = on;
     hud.classList.toggle("is-off", !on);
     hudToggle.setAttribute("aria-pressed", String(on));
-    hudToggle.textContent = on ? "Shortcuts on" : "Shortcuts off";
+    setLabel(hudToggle, on ? "Shortcuts on" : "Shortcuts off");
     store.set("ak-shortcuts", on ? "on" : "off");
   }
   setShortcuts(shortcuts);
