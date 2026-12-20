@@ -5,6 +5,21 @@
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const store = {
+    get(k) {
+      try {
+        return localStorage.getItem(k);
+      } catch (e) {
+        return null;
+      }
+    },
+    set(k, v) {
+      try {
+        localStorage.setItem(k, v);
+      } catch (e) {}
+    },
+  };
 
   if (hasGsap) {
     gsap.registerPlugin(ScrollTrigger);
@@ -45,6 +60,118 @@
     });
   });
 
+  const sound = (() => {
+    const files = { kd: "media/sfx/key-down.mp3", ku: "media/sfx/key-up.mp3", sd: "media/sfx/space-down.mp3", su: "media/sfx/space-up.mp3" };
+    let ctx = null;
+    let buffers = null;
+    let loading = null;
+    let on = false;
+    function load() {
+      if (loading) return loading;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return Promise.reject(new Error("no audio"));
+      ctx = ctx || new AC();
+      loading = Promise.all(
+        Object.entries(files).map(([k, url]) =>
+          fetch(url)
+            .then((r) => r.arrayBuffer())
+            .then((buf) => new Promise((ok, bad) => ctx.decodeAudioData(buf, ok, bad)))
+            .then((b) => [k, b])
+        )
+      ).then((pairs) => {
+        buffers = Object.fromEntries(pairs);
+      });
+      return loading;
+    }
+    function play(name, gain = 1) {
+      if (!on || !buffers || !ctx) return;
+      if (ctx.state === "suspended") ctx.resume();
+      const src = ctx.createBufferSource();
+      src.buffer = buffers[name];
+      src.playbackRate.value = 0.94 + Math.random() * 0.12;
+      const g = ctx.createGain();
+      g.gain.value = 0.65 * gain;
+      src.connect(g).connect(ctx.destination);
+      src.start();
+    }
+    function setOn(v) {
+      on = v;
+      if (!v) return Promise.resolve();
+      return load().then(() => (ctx.state === "suspended" ? ctx.resume() : null));
+    }
+    return { play, setOn, isOn: () => on };
+  })();
+
+  const soundBtn = $(".nav-sound");
+  function setSound(v) {
+    soundBtn.setAttribute("aria-pressed", String(v));
+    soundBtn.textContent = v ? "Sound on" : "Sound off";
+    store.set("ak-sound", v ? "on" : "off");
+    sound.setOn(v).catch(() => {
+      soundBtn.textContent = "No sound here";
+      soundBtn.disabled = true;
+    });
+  }
+  soundBtn.addEventListener("click", () => {
+    setSound(!sound.isOn());
+    if (sound.isOn()) setTimeout(() => sound.play("kd"), 60);
+  });
+  if (store.get("ak-sound") === "on") {
+    soundBtn.setAttribute("aria-pressed", "true");
+    soundBtn.textContent = "Sound on";
+    const arm = () => {
+      setSound(true);
+      window.removeEventListener("pointerdown", arm);
+      window.removeEventListener("keydown", arm);
+    };
+    window.addEventListener("pointerdown", arm);
+    window.addEventListener("keydown", arm);
+  }
+  $$(".key, .cap").forEach((el) => {
+    const big = el.classList.contains("key--space");
+    el.addEventListener("pointerdown", () => {
+      if (!el.disabled) sound.play(big ? "sd" : "kd", 0.8);
+    });
+    el.addEventListener("pointerup", () => {
+      if (!el.disabled) sound.play(big ? "su" : "ku", 0.8);
+    });
+  });
+
+  const live = $(".nav-live");
+  const liveText = $(".live-text", live);
+  function checkLive() {
+    if (document.visibilityState === "hidden" || !window.fetch) return;
+    const ctrl = window.AbortController ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 6000) : 0;
+    fetch("https://decapi.me/twitch/uptime/itsthelastcookie", { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+      .then((r) => r.text().then((t) => [r.ok, t.trim()]))
+      .then(([ok, t]) => {
+        const isLive = ok && t.length > 0 && t.length < 80 && !/offline|error|not found|no user|invalid/i.test(t);
+        live.classList.toggle("is-live", isLive);
+        liveText.textContent = isLive ? "Live now" : "Twitch";
+        live.setAttribute("aria-label", isLive ? `ItsTheLastCookie is live on Twitch now, up for ${t}` : "ItsTheLastCookie on Twitch");
+      })
+      .catch(() => {})
+      .finally(() => clearTimeout(timer));
+  }
+  checkLive();
+  setInterval(checkLive, 120000);
+
+  let viewer = null;
+  const compareSrc = {
+    white: { before: "media/board/white-close-stock", after: "media/board/white-close" },
+    black: { before: "media/board/black-close-stock", after: "media/board/black-close" },
+  };
+  function setCompareColor(c) {
+    const b = $(".cmp-before");
+    const a = $(".cmp-after");
+    if (!b || !a) return;
+    b.srcset = `${compareSrc[c].before}-s.webp 1200w, ${compareSrc[c].before}.webp 2400w`;
+    b.src = `${compareSrc[c].before}.webp`;
+    a.srcset = `${compareSrc[c].after}-s.webp 1200w, ${compareSrc[c].after}.webp 2400w`;
+    a.src = `${compareSrc[c].after}.webp`;
+  }
+
   const colorLabels = $$(".color-now");
   const heroSets = { white: $('.hero-set[data-set="white"]'), black: $('.hero-set[data-set="black"]') };
   function setColor(c) {
@@ -56,6 +183,9 @@
     $$(".color-other-lc").forEach((n) => (n.textContent = c === "white" ? "black" : "white"));
     heroSets.white.setAttribute("aria-hidden", String(c !== "white"));
     heroSets.black.setAttribute("aria-hidden", String(c !== "black"));
+    setCompareColor(c);
+    if (viewer) viewer.setColor(c);
+    updateAr();
   }
   $$(".switch [data-color]").forEach((b) => b.addEventListener("click", () => setColor(b.dataset.color)));
 
@@ -81,12 +211,16 @@
   }
 
   const hero = $(".hero");
+  const hud = $(".hud");
   let heroVisible = true;
-  new IntersectionObserver((es) => es.forEach((e) => {
-    heroVisible = e.isIntersecting;
-    const hudEl = document.querySelector(".hud");
-    if (hudEl) hudEl.classList.toggle("in-hero", e.intersectionRatio > 0.4);
-  }), { threshold: [0, 0.05, 0.4, 0.6] }).observe(hero);
+  new IntersectionObserver(
+    (es) =>
+      es.forEach((e) => {
+        heroVisible = e.isIntersecting;
+        hud.classList.toggle("in-hero", e.intersectionRatio > 0.4);
+      }),
+    { threshold: [0, 0.05, 0.4, 0.6] }
+  ).observe(hero);
 
   if (hasGsap) {
     gsap.ticker.add(() => {
@@ -147,7 +281,7 @@
       });
     });
 
-    const intro = gsap.timeline({ delay: 0.1 });
+    const intro = gsap.timeline({ paused: true });
     intro.from(".hero-word", { yPercent: 108, duration: 1.25, ease: "expo.out", stagger: 0.12 }, 0);
     ["s", "a", "d", "w", "space"].forEach((k, i) => {
       const s = keyState[k];
@@ -157,6 +291,9 @@
       intro.to(s, { op: 1, duration: 0.35, ease: "power1.out" }, 0.28 + i * 0.09);
     });
     intro.from(".hero-info > *", { y: 26, opacity: 0, duration: 0.9, ease: "expo.out", stagger: 0.07 }, 0.75);
+    const heroImgs = $$('.hero-set[data-set="white"] img');
+    const decoded = Promise.all(heroImgs.map((img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve())));
+    Promise.race([decoded, new Promise((r) => setTimeout(r, 1600))]).then(() => intro.play());
 
     gsap.to(".hero-stage", {
       yPercent: -14,
@@ -171,123 +308,164 @@
     });
   }
 
-  const dip = $(".dip");
-  const canvas = $(".dip-canvas");
-  const ctx = canvas.getContext ? canvas.getContext("2d") : null;
-  const N = 120;
-  let frames = [];
-  let frameSet = "";
-  let current = 0;
-  const countEl = $(".dip-count b");
-  const fillEl = $(".dip-fill");
-  const lines = $$(".dip-line").map((el) => ({ el, from: parseFloat(el.dataset.from), to: parseFloat(el.dataset.to) }));
-
-  function pickSet() {
-    return window.innerWidth / window.innerHeight < 0.82 ? "m" : "d";
-  }
-  function nearest(i) {
-    if (frames[i]) return frames[i];
-    for (let d = 1; d < N; d++) {
-      if (frames[i - d]) return frames[i - d];
-      if (frames[i + d]) return frames[i + d];
+  function scrubber({ section, dir, n, length, eager, priority, onProgress }) {
+    const canvas = $("canvas", section);
+    const ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+    if (!ctx || !hasGsap || reduce) {
+      section.classList.add("no-canvas");
+      if (onProgress) onProgress(1, n - 1);
+      return;
     }
-    return null;
-  }
-  function drawFrame(i) {
-    if (!ctx) return;
-    const img = nearest(i);
-    if (!img) return;
-    const cw = canvas.width;
-    const ch = canvas.height;
-    const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
-    const w = img.naturalWidth * s;
-    const h = img.naturalHeight * s;
-    ctx.fillStyle = "#000";
-    ctx.fillRect(0, 0, cw, ch);
-    ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
-  }
-  function sizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(canvas.clientWidth * dpr);
-    canvas.height = Math.round(canvas.clientHeight * dpr);
-    drawFrame(current);
-  }
-  function loadFrames() {
-    const set = pickSet();
-    if (set === frameSet) return;
-    frameSet = set;
-    frames = new Array(N);
-    const order = [];
-    const seen = new Set();
-    [24, 12, 6, 3, 1].forEach((step) => {
-      for (let i = 0; i < N; i += step) if (!seen.has(i)) (seen.add(i), order.push(i));
-    });
-    if (!seen.has(N - 1)) order.splice(1, 0, N - 1);
-    let next = 0;
-    const pump = () => {
-      if (next >= order.length || set !== frameSet) return;
-      const i = order[next++];
-      const img = new Image();
-      img.decoding = "async";
-      img.onload = () => {
-        if (set !== frameSet) return;
-        frames[i] = img;
-        if (Math.abs(i - current) <= 3 || i === 0) drawFrame(current);
-        pump();
-      };
-      img.onerror = pump;
-      img.src = `media/dip/${set}/${String(i + 1).padStart(3, "0")}.webp`;
-    };
-    for (let k = 0; k < 6; k++) pump();
-  }
-  function lineOpacity(p, from, to) {
-    const f = 0.05;
-    const a = Math.min(1, Math.max(0, (p - from) / f));
-    const b = to > 1 ? 1 : Math.min(1, Math.max(0, (to - p) / f));
-    return Math.min(a, b);
-  }
-  function updateDip(p) {
-    const i = Math.min(N - 1, Math.max(0, Math.floor(p * N)));
-    if (i !== current) {
-      current = i;
-      drawFrame(i);
-    }
-    countEl.textContent = String(i + 1).padStart(3, "0");
-    fillEl.style.transform = `scaleY(${p.toFixed(4)})`;
-    lines.forEach((l) => {
-      const o = lineOpacity(p, l.from, l.to);
-      l.el.style.opacity = o.toFixed(3);
-      l.el.style.transform = `translate3d(0, ${((1 - o) * 34).toFixed(1)}px, 0)`;
-    });
-  }
-
-  if (ctx && hasGsap && !reduce) {
-    const startLoad = () => loadFrames();
-    new IntersectionObserver((es, io) => {
-      if (es.some((e) => e.isIntersecting)) {
-        startLoad();
-        io.disconnect();
+    let frames = [];
+    let set = "";
+    let current = 0;
+    const pick = () => (window.innerWidth / window.innerHeight < 0.82 ? "m" : "d");
+    function nearest(i) {
+      if (frames[i]) return frames[i];
+      for (let d = 1; d < n; d++) {
+        if (frames[i - d]) return frames[i - d];
+        if (frames[i + d]) return frames[i + d];
       }
-    }, { rootMargin: "120% 0px" }).observe(dip);
-    window.addEventListener("load", () => setTimeout(startLoad, 400));
-    sizeCanvas();
+      return null;
+    }
+    function draw(i) {
+      const img = nearest(i);
+      if (!img) return;
+      const cw = canvas.width;
+      const ch = canvas.height;
+      const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+      const w = img.naturalWidth * s;
+      const h = img.naturalHeight * s;
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+    }
+    function size() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(canvas.clientWidth * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      draw(current);
+    }
+    function load() {
+      const want = pick();
+      if (want === set) return;
+      set = want;
+      frames = new Array(n);
+      const order = [];
+      const seen = new Set();
+      [24, 12, 6, 3, 1].forEach((step) => {
+        for (let i = 0; i < n; i += step) if (!seen.has(i)) (seen.add(i), order.push(i));
+      });
+      if (!seen.has(n - 1)) order.splice(1, 0, n - 1);
+      let next = 0;
+      const mine = set;
+      const pump = () => {
+        if (next >= order.length || mine !== set) return;
+        const i = order[next++];
+        const img = new Image();
+        img.decoding = "async";
+        img.onload = () => {
+          if (mine !== set) return;
+          frames[i] = img;
+          if (Math.abs(i - current) <= 3 || i === 0) draw(current);
+          pump();
+        };
+        img.onerror = pump;
+        img.src = `media/${dir}/${mine}/${String(i + 1).padStart(3, "0")}.webp`;
+      };
+      for (let k = 0; k < 6; k++) pump();
+    }
+    function update(p) {
+      const i = clamp(Math.floor(p * n), 0, n - 1);
+      if (i !== current) {
+        current = i;
+        draw(i);
+      }
+      if (onProgress) onProgress(p, i);
+    }
+    new IntersectionObserver(
+      (es, io) => {
+        if (es.some((e) => e.isIntersecting)) {
+          load();
+          io.disconnect();
+        }
+      },
+      { rootMargin: "120% 0px" }
+    ).observe(section);
+    if (eager) window.addEventListener("load", () => setTimeout(load, 400));
+    size();
     window.addEventListener("resize", () => {
-      sizeCanvas();
-      if (pickSet() !== frameSet && frameSet) loadFrames();
+      size();
+      if (set && pick() !== set) load();
     });
     ScrollTrigger.create({
-      trigger: dip,
+      trigger: section,
       start: "top top",
-      end: () => "+=" + window.innerHeight * 3.2,
+      end: () => "+=" + window.innerHeight * length,
       pin: true,
       scrub: true,
-      onUpdate: (self) => updateDip(self.progress),
-      onRefresh: (self) => updateDip(self.progress),
+      refreshPriority: priority || 0,
+      onUpdate: (self) => update(self.progress),
+      onRefresh: (self) => update(self.progress),
     });
-    updateDip(0);
-  } else {
-    root.classList.add("no-canvas");
+    update(0);
   }
+
+  const dipCount = $(".dip-count b");
+  const dipFill = $(".dip-fill");
+  const dipLines = $$(".dip-line").map((el) => ({ el, from: parseFloat(el.dataset.from), to: parseFloat(el.dataset.to) }));
+  function lineOpacity(p, from, to) {
+    const f = 0.05;
+    const a = clamp((p - from) / f, 0, 1);
+    const b = to > 1 ? 1 : clamp((to - p) / f, 0, 1);
+    return Math.min(a, b);
+  }
+  scrubber({
+    section: $(".dip"),
+    dir: "dip",
+    n: 120,
+    length: 3.2,
+    eager: true,
+    priority: 6,
+    onProgress: (p, i) => {
+      dipCount.textContent = String(i + 1).padStart(3, "0");
+      dipFill.style.transform = `scaleY(${p.toFixed(4)})`;
+      dipLines.forEach((l) => {
+        const o = lineOpacity(p, l.from, l.to);
+        l.el.style.opacity = o.toFixed(3);
+        l.el.style.transform = `translate3d(0, ${((1 - o) * 34).toFixed(1)}px, 0)`;
+      });
+    },
+  });
+
+  const ph = { layer: $(".ph-layer"), z: $(".ph-z"), t: $(".ph-t"), g: $(".ph-g") };
+  const P0 = 7;
+  const P1 = 102;
+  scrubber({
+    section: $(".print"),
+    dir: "print",
+    n: 120,
+    length: 2.6,
+    eager: false,
+    priority: 4,
+    onProgress: (p, i) => {
+      const f = i + 1;
+      let layers = 0;
+      let frac = 0;
+      if (f >= P1) {
+        layers = 50;
+        frac = 1;
+      } else if (f >= P0) {
+        frac = (f - P0 + 1) / (P1 - P0);
+        layers = clamp(Math.ceil(frac * 50), 1, 50);
+      }
+      const secs = Math.round(frac * 32 * 60);
+      ph.layer.textContent = String(layers).padStart(2, "0");
+      ph.z.textContent = (layers * 0.2).toFixed(1);
+      ph.t.textContent = `${String(Math.floor(secs / 60)).padStart(2, "0")}:${String(secs % 60).padStart(2, "0")}`;
+      ph.g.textContent = (frac * 1.25).toFixed(2);
+    },
+  });
 
   const mm = hasGsap ? gsap.matchMedia() : null;
   if (mm && !reduce) {
@@ -303,6 +481,7 @@
           end: () => "+=" + distance(),
           pin: true,
           scrub: 0.6,
+          refreshPriority: 5,
           invalidateOnRefresh: true,
         },
       });
@@ -333,6 +512,7 @@
           end: () => "+=" + window.innerHeight * 1.5,
           pin: true,
           scrub: 0.5,
+          refreshPriority: 3,
           onRefresh: boardOrigin,
         },
       });
@@ -358,14 +538,125 @@
     });
   }
 
+  const cmpFrame = $(".compare-frame");
+  const cmpRange = $(".cmp-range");
+  function setCmp(v) {
+    cmpFrame.style.setProperty("--pos", v + "%");
+  }
+  cmpRange.addEventListener("input", () => setCmp(cmpRange.value));
+  setCmp(cmpRange.value);
+  if (hasGsap && !reduce) {
+    cmpRange.value = 8;
+    setCmp(8);
+    ScrollTrigger.create({
+      trigger: cmpFrame,
+      start: "top 72%",
+      once: true,
+      onEnter: () => {
+        const o = { v: 8 };
+        gsap.to(o, {
+          v: 56,
+          duration: 1.6,
+          ease: "expo.out",
+          onUpdate: () => {
+            cmpRange.value = o.v;
+            setCmp(o.v);
+          },
+        });
+      },
+    });
+  }
+
+  const spin = $(".spin");
+  const spinStatus = $(".spin-status");
+  const arLink = $(".spin-ar");
+  const modelBtns = $$(".spin [data-model]");
+  const flipBtn = $('.spin [data-act="flip"]');
+  const spinBtn = $('.spin [data-act="spin"]');
+  const isAndroid = /android/i.test(navigator.userAgent);
+  const iosAr = (() => {
+    const a = document.createElement("a");
+    return Boolean(a.relList && a.relList.supports && a.relList.supports("ar"));
+  })();
+  function updateAr() {
+    const c = root.dataset.color;
+    const base = new URL(".", location.href).href;
+    if (iosAr) {
+      arLink.href = `media/3d/set-${c}.usdz#allowsContentScaling=0`;
+      arLink.rel = "ar";
+      arLink.hidden = false;
+    } else if (isAndroid) {
+      const file = encodeURIComponent(`${base}media/3d/set-${c}.glb`);
+      const back = encodeURIComponent(`${base}#spin`);
+      arLink.href = `intent://arvr.google.com/scene-viewer/1.0?file=${file}&mode=ar_preferred&resizable=false&title=AlienKeys#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${back};end;`;
+      arLink.hidden = false;
+    }
+  }
+  updateAr();
+  let spinPaused = reduce;
+  function syncSpinUi() {
+    spinBtn.setAttribute("aria-pressed", String(spinPaused));
+    $(".key-label", spinBtn).textContent = spinPaused ? (reduce ? "Start spin" : "Resume spin") : "Pause spin";
+  }
+  syncSpinUi();
+  function spinFailed() {
+    spin.classList.add("is-failed");
+    spinStatus.textContent = "The 3D view didn't load on this device. The renders above show every side of the key.";
+    [...modelBtns, flipBtn, spinBtn].forEach((b) => (b.disabled = true));
+  }
+  function mountSpin() {
+    if (spin.dataset.mounted) return;
+    spin.dataset.mounted = "1";
+    const probe = document.createElement("canvas");
+    if (!(probe.getContext("webgl2") || probe.getContext("webgl"))) {
+      spinFailed();
+      return;
+    }
+    spinStatus.textContent = "Loading 3D model";
+    import("./viewer.js?v=4")
+      .then((m) => m.mountViewer(spin, { color: root.dataset.color, reduce }))
+      .then((v) => {
+        viewer = v;
+        viewer.setSpin(!spinPaused);
+      })
+      .catch(spinFailed);
+  }
+  new IntersectionObserver(
+    (es, io) => {
+      if (es.some((e) => e.isIntersecting)) {
+        mountSpin();
+        io.disconnect();
+      }
+    },
+    { rootMargin: "700px 0px" }
+  ).observe(spin);
+  modelBtns.forEach((b) =>
+    b.addEventListener("click", () => {
+      modelBtns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      spin.dataset.model = b.dataset.model;
+      if (viewer) viewer.setModel(b.dataset.model).catch(spinFailed);
+    })
+  );
+  flipBtn.addEventListener("click", () => {
+    const on = flipBtn.getAttribute("aria-pressed") !== "true";
+    flipBtn.setAttribute("aria-pressed", String(on));
+    $(".key-label", flipBtn).textContent = on ? "Show top" : "Show bottom";
+    if (viewer) viewer.setFlip(on);
+  });
+  spinBtn.addEventListener("click", () => {
+    spinPaused = !spinPaused;
+    syncSpinUi();
+    if (viewer) viewer.setSpin(!spinPaused);
+  });
+
   const path = $(".waterline path");
   function wave(p) {
     const amp = 6 + 54 * Math.pow(1 - p, 1.6);
     const base = 80 + 70 * (1 - p);
-    const n = 28;
+    const segs = 28;
     const pts = [];
-    for (let i = 0; i <= n; i++) {
-      const u = i / n;
+    for (let i = 0; i <= segs; i++) {
+      const u = i / segs;
       const y = base - amp * (Math.sin(u * Math.PI * 3.2 + p * 7) * 0.6 + Math.sin(u * Math.PI * 7.1 - p * 11) * 0.4) * Math.sin(u * Math.PI);
       pts.push([u * 1440, y]);
     }
@@ -375,7 +666,7 @@
       const [x1, y1] = pts[i];
       d += ` Q${x0.toFixed(1)} ${y0.toFixed(1)} ${((x0 + x1) / 2).toFixed(1)} ${((y0 + y1) / 2).toFixed(1)}`;
     }
-    d += ` L1440 ${pts[n][1].toFixed(1)} L1440 160 L0 160 Z`;
+    d += ` L1440 ${pts[segs][1].toFixed(1)} L1440 160 L0 160 Z`;
     path.setAttribute("d", d);
   }
   if (hasGsap && !reduce) {
@@ -400,8 +691,7 @@
   function syncLegend() {
     const t = video.currentTime % 4;
     Object.entries(PRESS).forEach(([k, spans]) => {
-      const on = spans.some(([a, b]) => t >= a && t <= b + 0.07);
-      legend[k].classList.toggle("on", on);
+      legend[k].classList.toggle("on", spans.some(([a, b]) => t >= a && t <= b + 0.07));
     });
   }
   function legendLoop() {
@@ -430,21 +720,23 @@
   });
   video.addEventListener("pause", () => setPausedUi(true));
   toggle.addEventListener("click", () => {
-    userPaused = !video.paused ? true : false;
+    userPaused = !video.paused;
     if (userPaused) video.pause();
     else playIfAllowed();
   });
   setPausedUi(true);
-  new IntersectionObserver((es) => {
-    es.forEach((e) => (liveVisible = e.intersectionRatio > 0.35));
-    playIfAllowed();
-  }, { threshold: [0, 0.35, 0.6] }).observe(video);
+  new IntersectionObserver(
+    (es) => {
+      es.forEach((e) => (liveVisible = e.intersectionRatio > 0.35));
+      playIfAllowed();
+    },
+    { threshold: [0, 0.35, 0.6] }
+  ).observe(video);
 
-  function buildCallouts() {
+  (function buildCallouts() {
     const box = $(".callouts");
     const B = {
       W: [0.4551, 0.1233, 0.5449, 0.2712],
-      S: [0.4565, 0.3614, 0.5435, 0.5019],
       D: [0.6005, 0.358, 0.6931, 0.5053],
       SPACE: [0.219, 0.716, 0.781, 0.8759],
     };
@@ -465,28 +757,21 @@
     Object.assign(dimD.style, { left: pct(d[0] + 0.006), width: pct(d[2] - d[0] - 0.012), top: pct(d[3] + 0.035) });
     dimD.innerHTML = "<span>18.0 mm</span>";
     box.append(dimS, dimW, dimD);
-  }
-  buildCallouts();
+  })();
 
-  const hud = $(".hud");
   const hudToggle = $(".hud-toggle");
-  let shortcuts = true;
-  try {
-    shortcuts = localStorage.getItem("ak-shortcuts") !== "off";
-  } catch (e) {}
+  let shortcuts = store.get("ak-shortcuts") !== "off";
   function setShortcuts(on) {
     shortcuts = on;
     hud.classList.toggle("is-off", !on);
     hudToggle.setAttribute("aria-pressed", String(on));
     hudToggle.textContent = on ? "Shortcuts on" : "Shortcuts off";
-    try {
-      localStorage.setItem("ak-shortcuts", on ? "on" : "off");
-    } catch (e) {}
+    store.set("ak-shortcuts", on ? "on" : "off");
   }
   setShortcuts(shortcuts);
   hudToggle.addEventListener("click", () => setShortcuts(!shortcuts));
 
-  const stops = () => $$("#top, #dip, #surface, #board, .live, #black, #set, #order, #faq");
+  const stops = () => $$("#top, #dip, #surface, #spin, #print, #board, .compare, .live, #black, #set, #order, #faq");
   function step(dir) {
     const list = stops();
     const tops = list.map(anchorTop);
@@ -495,8 +780,7 @@
     tops.forEach((t, i) => {
       if (t <= y) idx = i;
     });
-    const target = Math.min(list.length - 1, Math.max(0, idx + dir));
-    goTo(list[target]);
+    goTo(list[clamp(idx + dir, 0, list.length - 1)]);
   }
   function flashCap(k) {
     const cap = $(`.cap[data-act="${k}"]`);
@@ -513,6 +797,7 @@
     pressHero(k.toLowerCase());
   }
   $$(".cap").forEach((c) => c.addEventListener("click", () => act(c.dataset.act)));
+  const held = new Set();
   window.addEventListener("keydown", (e) => {
     if (!shortcuts || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable='true']")) return;
@@ -520,10 +805,22 @@
     if (["W", "A", "S", "D"].includes(k)) {
       if (e.repeat) return;
       e.preventDefault();
+      held.add(k);
+      sound.play("kd");
       act(k);
-    } else if (k === " " && heroVisible) {
+    } else if (k === " " && heroVisible && !e.target.closest("button, a, summary, canvas")) {
+      e.preventDefault();
+      if (e.repeat) return;
+      held.add(k);
+      sound.play("sd");
       pressHero("space");
     }
+  });
+  window.addEventListener("keyup", (e) => {
+    const k = e.key.length === 1 ? e.key.toUpperCase() : e.key;
+    if (!held.has(k)) return;
+    held.delete(k);
+    sound.play(k === " " ? "su" : "ku");
   });
 
   const nav = $(".nav");

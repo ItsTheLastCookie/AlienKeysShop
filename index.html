@@ -5,31 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AlienKeys · Sculpted WASD and spacebar keycaps, printed in Baku</title>
 <meta name="description" content="AlienKeys: a set of five sculpted keycaps (W, A, S, D and a 6.25u spacebar) 3D printed in Baku, in white or black. 5.99 AZN per set.">
-<meta property="og:title" content="AlienKeys">
-<meta property="og:description" content="Sculpted W, A, S, D and spacebar keycaps, printed one set at a time in Baku.">
+<meta property="og:site_name" content="AlienKeys">
+<meta property="og:title" content="AlienKeys · 5.99 ₼ per set">
+<meta property="og:description" content="Sculpted W, A, S, D and spacebar keycaps, printed one set at a time in Baku. Ordering opens soon.">
 <meta property="og:image" content="https://itsthelastcookie.github.io/AlienKeysShop/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://itsthelastcookie.github.io/AlienKeysShop/">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="32x32" href="media/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="media/icon-192.png">
+<link rel="apple-touch-icon" href="media/icon-180.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/hero/white_space.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"AlienKeys WASD and spacebar keycap set","description":"Five sculpted 3D-printed keycaps: W, A, S, D and a 6.25u spacebar, in white or black.","brand":{"@type":"Brand","name":"AlienKeys"},"image":["https://itsthelastcookie.github.io/AlienKeysShop/media/og.jpg"],"offers":{"@type":"Offer","price":"5.99","priceCurrency":"AZN"}}</script>
 <script defer src="vendor/gsap.min.js"></script>
 <script defer src="vendor/ScrollTrigger.min.js"></script>
 <script defer src="vendor/lenis.min.js"></script>
-<script defer src="app.js?v=3"></script>
+<script defer src="app.js?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#set">Skip to the set</a>
 
-<nav class="nav" aria-label="Sections">
+<nav class="nav" aria-label="Main">
   <a class="wordmark" href="#top">AlienKeys</a>
   <ul class="nav-links">
     <li><a href="#dip">Dip</a></li>
-    <li><a href="#surface">Surface</a></li>
+    <li><a href="#spin">3D</a></li>
+    <li><a href="#print">Print</a></li>
     <li><a href="#board">Board</a></li>
-    <li><a href="#set">Set</a></li>
     <li><a href="#order">Order</a></li>
   </ul>
+  <div class="nav-tools">
+    <button class="nav-sound mono" type="button" aria-pressed="false">Sound off</button>
+    <a class="nav-live mono" href="https://twitch.tv/itsthelastcookie" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span><span class="live-text">Twitch</span></a>
+  </div>
 </nav>
 
 <main>
@@ -110,19 +124,83 @@
   </div>
 </section>
 
+<section class="spin" id="spin" aria-labelledby="spin-title">
+  <div class="spin-copy">
+    <p class="label"><span>03</span> 3D</p>
+    <h2 class="title-2" id="spin-title" data-split>Turn it over.</h2>
+    <p class="body">This is the model the printer uses. Drag to spin it, or flip it to see the cross stem underneath.</p>
+    <div class="spin-controls">
+      <div class="spin-group" role="group" aria-label="Which key">
+        <button class="key key--dark key--sm" type="button" data-model="w" aria-pressed="true"><span class="key-label">W key</span></button>
+        <button class="key key--dark key--sm" type="button" data-model="space" aria-pressed="false"><span class="key-label">Spacebar</span></button>
+      </div>
+      <div class="spin-group" role="group" aria-label="View">
+        <button class="key key--dark key--sm" type="button" data-act="flip" aria-pressed="false"><span class="key-label">Show bottom</span></button>
+        <button class="key key--dark key--sm" type="button" data-act="spin" aria-pressed="false"><span class="key-label">Pause spin</span></button>
+      </div>
+      <a class="key key--light key--sm spin-ar" href="#spin" hidden><span class="key-label">See it on your desk</span></a>
+    </div>
+  </div>
+  <div class="spin-stage">
+    <img class="spin-poster" data-c="white" src="media/3d/poster-white.webp" width="1000" height="1000" alt="" loading="lazy">
+    <img class="spin-poster" data-c="black" src="media/3d/poster-black.webp" width="1000" height="1000" alt="" loading="lazy">
+    <canvas class="spin-canvas" tabindex="0" role="img" aria-label="3D model of an AlienKeys keycap. Drag it, or focus it and use the arrow keys, to turn it."></canvas>
+    <div class="hotspots" aria-hidden="true">
+      <span class="hs" data-hs="top" data-label="Sculpted top"></span>
+      <span class="hs" data-hs="stem" data-label="MX-style cross stem"></span>
+      <span class="hs" data-hs="stab" data-label="Stabilizer stem" hidden></span>
+    </div>
+    <p class="spin-status mono" role="status" aria-live="polite">The 3D model loads when you scroll here.</p>
+    <p class="spin-hint mono" aria-hidden="true">Drag to spin</p>
+  </div>
+</section>
+
+<section class="print" id="print" aria-labelledby="print-title">
+  <div class="print-pin">
+    <canvas class="print-canvas" aria-hidden="true"></canvas>
+    <img class="print-still" src="media/print/d/120.webp" width="1920" height="1080" alt="A finished W key on the print bed, with the nozzle lifted away" loading="lazy">
+    <div class="print-copy">
+      <p class="label"><span>04</span> The print</p>
+      <h2 class="title-2" id="print-title" data-split>0.2 mm at a time.</h2>
+      <p class="body">A W key is about 50 layers and 32 minutes on the printer. The whole set takes 4 h 40 min and 16 g of PLA.</p>
+    </div>
+    <dl class="print-hud" aria-hidden="true">
+      <div><dt>Layer</dt><dd><b class="ph-layer">00</b><span>/50</span></dd></div>
+      <div><dt>Height</dt><dd><b class="ph-z">0.0</b><span> mm</span></dd></div>
+      <div><dt>Time</dt><dd><b class="ph-t">00:00</b><span>/32:00</span></dd></div>
+      <div><dt>PLA</dt><dd><b class="ph-g">0.00</b><span>/1.25 g</span></dd></div>
+    </dl>
+  </div>
+</section>
+
 <section class="board" id="board" aria-labelledby="board-title">
   <div class="board-pin">
     <div class="board-media">
       <img class="board-img" src="media/board/white-wide.webp" srcset="media/board/white-wide-s.webp 1200w, media/board/white-wide.webp 2400w" sizes="100vw" width="2400" height="1350" alt="A black 65% keyboard with white AlienKeys on W, A, S, D and the spacebar" loading="lazy">
     </div>
     <div class="board-copy">
-      <p class="label"><span>03</span> On the board</p>
+      <p class="label"><span>05</span> On the board</p>
       <h2 class="title-2 board-title" id="board-title">Five keys. New board.</h2>
       <ul class="ticks">
         <li>MX-style cross stem</li>
         <li>6.25u spacebar, 118&nbsp;mm long</li>
         <li>Pulls off and presses on like any keycap</li>
       </ul>
+    </div>
+  </div>
+
+  <div class="compare">
+    <div class="compare-head">
+      <h3 class="title-3">AlienKeys or stock caps.</h3>
+      <p class="compare-hint mono">Drag the line</p>
+    </div>
+    <div class="compare-frame">
+      <img class="cmp-img cmp-before" src="media/board/white-close-stock.webp" srcset="media/board/white-close-stock-s.webp 1200w, media/board/white-close-stock.webp 2400w" sizes="(max-width: 800px) 100vw, 90vw" width="2400" height="1350" alt="A keyboard with its stock W, A, S, D and spacebar keycaps" loading="lazy">
+      <div class="cmp-after-wrap"><img class="cmp-img cmp-after" src="media/board/white-close.webp" srcset="media/board/white-close-s.webp 1200w, media/board/white-close.webp 2400w" sizes="(max-width: 800px) 100vw, 90vw" width="2400" height="1350" alt="The same keyboard with AlienKeys on W, A, S, D and the spacebar" loading="lazy"></div>
+      <span class="cmp-tag cmp-tag--l mono" aria-hidden="true">AlienKeys</span>
+      <span class="cmp-tag cmp-tag--r mono" aria-hidden="true">Stock</span>
+      <span class="cmp-line" aria-hidden="true"><span class="cmp-knob"></span></span>
+      <input class="cmp-range" type="range" min="0" max="100" value="56" step="0.5" aria-label="Slide between AlienKeys and the stock keycaps">
     </div>
   </div>
 
@@ -144,7 +222,7 @@
   <svg class="waterline" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 L1440 80 L1440 160 L0 160 Z"/></svg>
   <div class="black-inner">
     <div class="black-copy">
-      <p class="label"><span>04</span> Black</p>
+      <p class="label"><span>06</span> Black</p>
       <h2 class="title-2" id="black-title" data-split>Or go full black.</h2>
       <p class="body">Black picks up a highlight on every ridge of the sculpt. On a white board it is the first thing anyone looks at.</p>
     </div>
@@ -156,7 +234,7 @@
 
 <section class="set" id="set" aria-labelledby="set-title">
   <div class="set-head">
-    <p class="label"><span>05</span> The set</p>
+    <p class="label"><span>07</span> The set</p>
     <h2 class="title-2" id="set-title" data-split>Five keys per set.</h2>
     <div class="switch" role="group" aria-label="Choose a color">
       <button class="key key--light" type="button" data-color="white" aria-pressed="true"><span class="key-legend" aria-hidden="true">A</span><span class="key-label">White</span></button>
@@ -173,8 +251,8 @@
       <div><dt>In the set</dt><dd>W, A, S, D, spacebar</dd></div>
       <div><dt>Key size</dt><dd>18.0 × 18.2 mm, 10.1 mm tall</dd></div>
       <div><dt>Spacebar</dt><dd>6.25u, 118.1 × 19.0 mm</dd></div>
-      <div><dt>Stem</dt><dd>MX-style cross</dd></div>
-      <div><dt>Layers</dt><dd>0.2 mm</dd></div>
+      <div><dt>Stems</dt><dd>MX-style cross. The spacebar has a center stem and two stabilizer stems.</dd></div>
+      <div><dt>Print</dt><dd>0.2 mm layers, 4 h 40 min and 16 g of PLA per set</dd></div>
       <div><dt>Colors</dt><dd>White, black</dd></div>
       <div><dt>Printed</dt><dd>In Baku, on a Bambu Lab A1</dd></div>
     </dl>
@@ -183,7 +261,7 @@
 
 <section class="order" id="order" aria-labelledby="order-title">
   <div class="order-copy">
-    <p class="label"><span>06</span> Order</p>
+    <p class="label"><span>08</span> Order</p>
     <h2 class="sr-only" id="order-title">Order a set</h2>
     <p class="price"><span class="price-num">5.99</span><span class="price-cur">₼</span></p>
     <p class="order-what">One set: W, A, S, D and a 6.25u spacebar, in <span class="color-now-lc">white</span> or <span class="color-other-lc">black</span>.</p>
@@ -206,8 +284,20 @@
     <p>The keys use an MX-style cross stem, the stem most mechanical switches use. The spacebar is 6.25u (118&nbsp;mm), the usual size on full-size, TKL, 75% and 65% boards. Low-profile switches such as Kailh Choc won't fit.</p>
   </details>
   <details>
+    <summary>How do I put them on?</summary>
+    <p>Pull the old keycaps straight up (a keycap puller makes it easier), then press these on until they sit flat. The spacebar has a center stem plus two stabilizer stems, in the same places as a stock 6.25u spacebar.</p>
+  </details>
+  <details>
+    <summary>How long does a set take to print?</summary>
+    <p>About 4 h 40 min on one printer: 32 minutes for each of the four letter keys and 2 h 32 min for the spacebar.</p>
+  </details>
+  <details>
     <summary>Are these photos?</summary>
-    <p>No. Every image on this page is a Blender render made from the same files the printer uses. A printed set also shows fine 0.2&nbsp;mm layer lines up close.</p>
+    <p>No. Every image on this page is a Blender render of the same files the printer uses, and the 3D view loads those files too. A printed set also shows fine 0.2&nbsp;mm layer lines up close.</p>
+  </details>
+  <details>
+    <summary>Who designed them?</summary>
+    <p>The sculpts are by 机械虫族 on MakerWorld. ItsTheLastCookie prints them in Baku.</p>
   </details>
   <details>
     <summary>How do I order?</summary>
@@ -220,7 +310,7 @@
   <p class="foot-mark">AlienKeys</p>
   <p>Printed by ItsTheLastCookie in Baku. <a href="https://twitch.tv/itsthelastcookie" target="_blank" rel="noopener">twitch.tv/itsthelastcookie</a></p>
   <p>Keycap designs by 机械虫族 on MakerWorld.</p>
-  <p class="mono">Renders: Blender. Type: Archivo, Martian Mono.</p>
+  <p class="mono">Renders: Blender. 3D view: three.js. Type: Archivo, Martian Mono.</p>
 </footer>
 
 <aside class="hud in-hero" aria-label="Keyboard shortcuts">
